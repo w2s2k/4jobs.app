@@ -9,12 +9,12 @@ function AppShell({ routes }) {
         <Route />
         <ShellContent>
           <>
-            {routes.map((route, index) => (
+            {routes.map(({ path, Component, exact }, index) => (
               <Route
                 key={index}
-                exact={route.path === "/" ? true : false}
-                path={route.path}
-                component={route.Component}
+                exact={exact}
+                path={path}
+                component={Component}
               />
             ))}
           </>

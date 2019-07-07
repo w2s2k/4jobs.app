@@ -4,6 +4,7 @@ import { LandingPage } from "./containers";
 const Landing = {
   title: "Landing",
   path: "/",
+  exact: false,
   Icon: HomeIcon,
   Component: LandingPage,
   isNav: false
