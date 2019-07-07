@@ -1,7 +1,32 @@
 {
-  "name": "4jobs",
+  "name": "4jobs.app",
   "version": "0.1.0",
   "private": true,
+  "description": "On-demand service application.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/w2s2k/4jobs.app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/w2s2k/4jobs.app/issues"
+  },
+  "keywords": [
+    "jobs",
+    "work",
+    "services",
+    "activities",
+    "on-demand",
+    "pwa",
+    "trust",
+    "secure",
+    "cabo verde"
+  ],
+  "license": "MIT",
+  "author": "4jobs <dev@4jobs.app> (https://4jobs.app)",
+  "homepage": "https://4jobs.app",
+  "contributors": [
+    "Wilson Silva <wilson.silva@4jobs.app>"
+  ],
   "dependencies": {
     "react": "^16.8.6",
     "react-dom": "^16.8.6",
