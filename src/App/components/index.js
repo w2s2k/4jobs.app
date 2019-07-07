@@ -1,3 +1,4 @@
 import AppShell from "./AppShell";
+import BGImage from "./BGImage";
 
-export { AppShell };
+export { AppShell, BGImage };
