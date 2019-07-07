@@ -1,6 +1,5 @@
-import React, { Component } from "react";
+import React from "react";
 import { HashRouter as Router, Route } from "react-router-dom";
-import Navigation from "./Navigation";
 import ShellContent from "./ShellContent";
 
 function AppShell({ routes }) {
