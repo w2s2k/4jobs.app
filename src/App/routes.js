@@ -7,7 +7,7 @@ const Landing = {
   exact: false,
   Icon: HomeIcon,
   Component: LandingPage,
-  isNav: false
+  isNav: true
 };
 
 const ROUTES = [Landing];
