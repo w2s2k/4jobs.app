@@ -3,9 +3,7 @@ import { makeStyles } from "@material-ui/core/styles";
 export default makeStyles({
   title: {},
   subtitle: {},
-  logo: {
-    fontSize: "20px"
-  },
+  logo: {},
   workersImg: {
     width: "100vh",
     position: "absolute",

@@ -13,7 +13,6 @@ export default () => {
     <BGImage img={CloudImage}>
       <>
         <div className={classes.centerContent}>
-          <Logo className={classes.logo} />
           <Typography variant="h2" gutterBottom className={classes.title}>
             4 JOBS APP
           </Typography>
