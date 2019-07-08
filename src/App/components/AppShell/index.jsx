@@ -10,29 +10,36 @@ function AppShell(props) {
     <MuiThemeProvider theme={theme}>
       <Router>
         <>
-          {/**
-           *  Navigation types in ('btnav',lfdrawer')
-           *  Navigation can access route history via props, to siwtch between routes path
-           */}
-          <Route
-            render={({ history }) => (
-              <AppBar
-                history={history}
-                value={0}
-                routes={routes.filter(route => route.isNav)}
-                type={navtype}
-                logo={logo}
-              />
-            )}
-          />
           <ShellContent>
             <>
-              {routes.map(({ path, Component, exact }, index) => (
+              {routes.map(({ path, Component, exact, isNav }, index) => (
                 <Route
                   key={index}
                   exact={exact}
                   path={path}
-                  component={Component}
+                  component={() => (
+                    <>
+                      <Component />
+                      {/**
+                       *  Navigation types in ('btnav',lfdrawer')
+                       *  Navigation can access route history via props, to siwtch between routes path
+                       */}
+                      {isNav && (
+                        <Route
+                          render={({ history }) => (
+                            <AppBar
+                              history={history}
+                              value={0}
+                              routes={routes.filter(route => route.showAction)}
+                              path={path}
+                              type={navtype}
+                              logo={logo}
+                            />
+                          )}
+                        />
+                      )}
+                    </>
+                  )}
                 />
               ))}
             </>
