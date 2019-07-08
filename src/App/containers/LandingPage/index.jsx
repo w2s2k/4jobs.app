@@ -13,7 +13,7 @@ export default () => {
       <>
         <div className={classes.centerContent}>
           <Typography variant="h2" gutterBottom className={classes.title}>
-            4 JOBS APP
+            4 JOBS
           </Typography>
           <Typography variant="h6" gutterBottom className={classes.title}>
             The power of on-demand services in your hand
