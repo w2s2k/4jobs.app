@@ -1,15 +1,14 @@
 import HomeIcon from "@material-ui/icons/Home";
-import { LandingPage } from "./containers";
+import { LandingPage } from "../../containers";
 
 const Landing = {
   title: "Landing",
   path: "/",
-  exact: false,
+  exact: true,
   Icon: HomeIcon,
   Component: LandingPage,
-  isNav: true
+  isNav: true,
+  showAction: false
 };
 
-const ROUTES = [Landing];
-
-export default ROUTES;
+export default Landing;
