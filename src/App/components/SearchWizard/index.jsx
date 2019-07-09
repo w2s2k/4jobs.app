@@ -19,7 +19,7 @@ export default () => {
       className="container-fluid"
     >
       <header className={classes.header}>
-        <SearchBox translations={{ placeholder: "Search for products" }} />
+        <SearchBox translations={{ placeholder: "Type a job occupation..." }} />
       </header>
     </InstantSearch>
   );
