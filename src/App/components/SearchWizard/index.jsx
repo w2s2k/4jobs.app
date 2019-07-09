@@ -5,7 +5,7 @@ import { makeStyles } from "@material-ui/core/styles";
 
 const useStyles = makeStyles(theme => ({
   header: {
-    margin: theme.spacing(10)
+    marginTop: theme.spacing(12)
   }
 }));
 
@@ -18,9 +18,9 @@ export default ({ translations }) => {
       appId="MNUZEV34A4"
       className="container-fluid"
     >
-      <header className={classes.header}>
+      <div className={classes.header}>
         <SearchBox translations={translations} />
-      </header>
+      </div>
     </InstantSearch>
   );
 };

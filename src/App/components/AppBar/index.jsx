@@ -20,10 +20,7 @@ const useStyles = makeStyles(theme => ({
     flexGrow: 1,
     width: "10px"
   },
-  logo: {
-    width: "10vh",
-    paddingTop: "10px"
-  }
+  logo: {}
 }));
 
 export default function MenuAppBar({ logo, appName, actions, history }) {

@@ -7,13 +7,6 @@ import { SearchWizard } from "../../components";
 const useStyles = makeStyles(theme => ({
   root: {
     flexGrow: 1
-  },
-  paper: {
-    height: 140,
-    width: 100
-  },
-  control: {
-    padding: theme.spacing(2)
   }
 }));
 
@@ -21,13 +14,13 @@ export default () => {
   const classes = useStyles();
   return (
     <Grid container className={classes.root}>
-      <Grid item xs={12}>
+      <Grid item xs={1} />
+      <Grid item xs={10}>
         <Grid container justify="center">
-          <SearchWizard
-            translations={{ placeholder: "Type a job occupation..." }}
-          />
+          <SearchWizard translations={{ placeholder: "Your Job" }} />
         </Grid>
       </Grid>
+      <Grid item xs={1} />
     </Grid>
   );
 };

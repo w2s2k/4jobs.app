@@ -2,13 +2,12 @@ import React from "react";
 import Input from "@material-ui/core/Input";
 import { connectSearchBox } from "react-instantsearch-dom";
 import { makeStyles } from "@material-ui/core/styles";
+import "./style.css";
 
 const useStyles = makeStyles(theme => ({
   input: {
-    width: "100%",
     fontSize: theme.spacing(6)
-  },
-  form: { padding: theme.spacing(2) }
+  }
 }));
 
 const SearchBox = ({
@@ -26,9 +25,11 @@ const SearchBox = ({
         type="search"
         value={currentRefinement}
         inputProps={{
-          "aria-label": "Description"
+          "aria-label": "Search"
         }}
+        fullWidth={true}
         className={classes.input}
+        id="input_search"
         onChange={event => refine(event.currentTarget.value)}
       />
     </form>
