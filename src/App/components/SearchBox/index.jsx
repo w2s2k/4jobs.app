@@ -28,6 +28,7 @@ const SearchBox = ({
           "aria-label": "Search"
         }}
         fullWidth={true}
+        autoFocus={true}
         className={classes.input}
         id="input_search"
         onChange={event => refine(event.currentTarget.value)}
