@@ -9,7 +9,7 @@ const useStyles = makeStyles(theme => ({
   }
 }));
 
-export default () => {
+export default ({ translations }) => {
   const classes = useStyles();
   return (
     <InstantSearch
@@ -19,7 +19,7 @@ export default () => {
       className="container-fluid"
     >
       <header className={classes.header}>
-        <SearchBox translations={{ placeholder: "Type a job occupation..." }} />
+        <SearchBox translations={translations} />
       </header>
     </InstantSearch>
   );

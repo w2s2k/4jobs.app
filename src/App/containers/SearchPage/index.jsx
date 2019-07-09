@@ -23,7 +23,9 @@ export default () => {
     <Grid container className={classes.root}>
       <Grid item xs={12}>
         <Grid container justify="center">
-          <SearchWizard />
+          <SearchWizard
+            translations={{ placeholder: "Type a job occupation..." }}
+          />
         </Grid>
       </Grid>
     </Grid>
