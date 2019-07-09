@@ -1,14 +1,14 @@
-import React from "react";
 import SearchIcon from "@material-ui/icons/Search";
+import { SearchPage } from "../../containers";
 
 const Search = {
-  title: "Search",
-  path: "/search",
-  exact: false,
-  Icon: SearchIcon,
-  Component: () => <h1>SEARCH PAGE</h1>,
-  isNav: false,
-  showAction: true
+    title: "Search",
+    path: "/search",
+    exact: false,
+    Icon: SearchIcon,
+    Component: SearchPage,
+    isNav: false,
+    showAction: true
 };
 
 export default Search;
