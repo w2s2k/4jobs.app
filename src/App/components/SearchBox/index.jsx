@@ -31,7 +31,6 @@ const SearchBox = ({
         className={classes.input}
         onChange={event => refine(event.currentTarget.value)}
       />
-      {isSearchStalled ? "My search is stalled" : ""}
     </form>
   );
 };

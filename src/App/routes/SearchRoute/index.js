@@ -1,4 +1,5 @@
 import SearchIcon from "@material-ui/icons/Search";
+import CloseIcon from "@material-ui/icons/Close";
 import { SearchPage } from "../../containers";
 
 const Search = {
@@ -7,8 +8,12 @@ const Search = {
     exact: false,
     Icon: SearchIcon,
     Component: SearchPage,
-    isNav: false,
-    showAction: true
+    isNav: true,
+    actions: [{
+        title: 'Close Page',
+        Icon: CloseIcon,
+        handler: (history) => history.push('/')
+    }]
 };
 
 export default Search;

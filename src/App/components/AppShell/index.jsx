@@ -12,36 +12,38 @@ function AppShell(props) {
         <>
           <ShellContent>
             <>
-              {routes.map(({ path, Component, exact, isNav }, index) => (
-                <Route
-                  key={index}
-                  exact={exact}
-                  path={path}
-                  component={() => (
-                    <>
-                      <Component />
-                      {/**
-                       *  Navigation types in ('btnav',lfdrawer')
-                       *  Navigation can access route history via props, to siwtch between routes path
-                       */}
-                      {isNav && (
-                        <Route
-                          render={({ history }) => (
-                            <AppBar
-                              history={history}
-                              value={0}
-                              routes={routes.filter(route => route.showAction)}
-                              path={path}
-                              type={navtype}
-                              logo={logo}
-                            />
-                          )}
-                        />
-                      )}
-                    </>
-                  )}
-                />
-              ))}
+              {routes.map(
+                ({ path, Component, exact, isNav, actions }, index) => (
+                  <Route
+                    key={index}
+                    exact={exact}
+                    path={path}
+                    component={() => (
+                      <>
+                        <Component />
+                        {/**
+                         *  Navigation types in ('btnav',lfdrawer')
+                         *  Navigation can access route history via props, to siwtch between routes path
+                         */}
+                        {isNav && actions && (
+                          <Route
+                            render={({ history }) => (
+                              <AppBar
+                                history={history}
+                                value={0}
+                                path={path}
+                                type={navtype}
+                                logo={logo}
+                                actions={actions}
+                              />
+                            )}
+                          />
+                        )}
+                      </>
+                    )}
+                  />
+                )
+              )}
             </>
           </ShellContent>
         </>

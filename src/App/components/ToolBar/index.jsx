@@ -15,7 +15,7 @@ const useStyles = makeStyles(theme => ({
   }
 }));
 
-export default ({ logo, appName, routes, history }) => {
+export default ({ logo, appName, history, actions }) => {
   const classes = useStyles();
   return (
     <Toolbar>
@@ -26,19 +26,18 @@ export default ({ logo, appName, routes, history }) => {
           appName
         )}
       </Typography>
-      {routes &&
-        routes.map(({ Icon, path }, index) => (
-          <IconButton
-            aria-label="Type a job title..."
-            aria-controls="menu-appbar"
-            aria-haspopup="true"
-            color="inherit"
-            onClick={() => history.push(path)}
-            key={index}
-          >
-            <Icon />
-          </IconButton>
-        ))}
+      {actions.map(({ Icon, path, handler }, index) => (
+        <IconButton
+          aria-label="Type a job title..."
+          aria-controls="menu-appbar"
+          aria-haspopup="true"
+          color="inherit"
+          onClick={() => handler(history)}
+          key={index}
+        >
+          <Icon />
+        </IconButton>
+      ))}
     </Toolbar>
   );
 };

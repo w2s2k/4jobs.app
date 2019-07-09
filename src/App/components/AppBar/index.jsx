@@ -26,13 +26,13 @@ const useStyles = makeStyles(theme => ({
   }
 }));
 
-export default function MenuAppBar({ logo, appName, routes, history }) {
+export default function MenuAppBar({ logo, appName, actions, history }) {
   const classes = useStyles();
 
   return (
     <div className={classes.root}>
       <AppBar position="fixed" className={classes.appBar}>
-        <ToolBar history={history} logo={logo} routes={routes} />
+        <ToolBar history={history} logo={logo} actions={actions} />
       </AppBar>
     </div>
   );
