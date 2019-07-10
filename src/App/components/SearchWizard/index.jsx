@@ -11,7 +11,7 @@ export default ({ translations, history }) => {
   const classes = useStyles();
   return (
     <InstantSearch
-      indexName="dev_jobs"
+      indexName="occupations"
       apiKey="6ef975f64926eaf13784caf5a1ae2487"
       appId="MNUZEV34A4"
       className="container-fluid"
