@@ -11,7 +11,8 @@ const useStyles = makeStyles(theme => ({
   appBar: {
     boxShadow: "none",
     color: "#000000de",
-    backgroundColor: "transparent"
+    backgroundColor: "transparent",
+    padding: "20px"
   },
   menuButton: {
     marginRight: theme.spacing(2)

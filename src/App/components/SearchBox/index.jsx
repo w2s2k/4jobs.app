@@ -23,7 +23,7 @@ const useStyles = makeStyles(theme => ({
     [theme.breakpoints.up("lg")]: {
       fontSize: theme.spacing(6)
     },
-    paddingTop: "20px"
+    [theme.breakpoints.up("md")]: {}
   }
 }));
 
@@ -36,7 +36,7 @@ const SearchBox = ({
 }) => {
   const classes = useStyles();
   return (
-    <form noValidate action="" role="search" className={classes.form}>
+    <form noValidate action="" role="search" className={classes.root}>
       <AppBar>
         <Toolbar>
           <Input
