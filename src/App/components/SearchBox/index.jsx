@@ -14,7 +14,15 @@ const useStyles = makeStyles(theme => ({
     flexGrow: 1
   },
   input: {
-    fontSize: theme.spacing(6),
+    [theme.breakpoints.down("sm")]: {
+      fontSize: theme.spacing(3)
+    },
+    [theme.breakpoints.up("md")]: {
+      fontSize: theme.spacing(6)
+    },
+    [theme.breakpoints.up("lg")]: {
+      fontSize: theme.spacing(6)
+    },
     paddingTop: "20px"
   }
 }));
@@ -47,7 +55,7 @@ const SearchBox = ({
           />
           <div className={classes.side} />
           <IconButton
-            aria-label="Type a job title..."
+            aria-label="Type a job occupation..."
             aria-controls="menu-appbar"
             aria-haspopup="true"
             color="inherit"

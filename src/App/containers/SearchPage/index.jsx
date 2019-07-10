@@ -19,7 +19,7 @@ export default ({ history }) => {
         <Grid container justify="center">
           <SearchWizard
             history={history}
-            translations={{ placeholder: "Your Job" }}
+            translations={{ placeholder: "Type a job occupation..." }}
           />
         </Grid>
       </Grid>
