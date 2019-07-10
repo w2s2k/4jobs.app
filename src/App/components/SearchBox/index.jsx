@@ -34,7 +34,6 @@ const SearchBox = ({
           <Input
             disableUnderline={true}
             placeholder={translations.placeholder}
-            type="search"
             value={currentRefinement}
             inputProps={{
               "aria-label": "Search"
