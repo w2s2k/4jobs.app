@@ -35,6 +35,7 @@ const SearchBox = ({
             disableUnderline={true}
             placeholder={translations.placeholder}
             value={currentRefinement}
+            autoComplete="off"
             inputProps={{
               "aria-label": "Search"
             }}
