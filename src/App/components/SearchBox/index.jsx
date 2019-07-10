@@ -22,8 +22,7 @@ const useStyles = makeStyles(theme => ({
     },
     [theme.breakpoints.up("lg")]: {
       fontSize: theme.spacing(6)
-    },
-    [theme.breakpoints.up("md")]: {}
+    }
   }
 }));
 
@@ -36,36 +35,34 @@ const SearchBox = ({
 }) => {
   const classes = useStyles();
   return (
-    <form noValidate action="" role="search" className={classes.root}>
-      <AppBar>
-        <Toolbar>
-          <Input
-            disableUnderline={true}
-            placeholder={translations.placeholder}
-            value={currentRefinement}
-            autoComplete="off"
-            inputProps={{
-              "aria-label": "Search"
-            }}
-            fullWidth={true}
-            autoFocus={true}
-            className={classes.input}
-            id="input_search"
-            onChange={event => refine(event.currentTarget.value)}
-          />
-          <div className={classes.side} />
-          <IconButton
-            aria-label="Type a job occupation..."
-            aria-controls="menu-appbar"
-            aria-haspopup="true"
-            color="inherit"
-            onClick={() => history.push("/")}
-          >
-            <CloseIcon />
-          </IconButton>
-        </Toolbar>
-      </AppBar>
-    </form>
+    <AppBar>
+      <Toolbar>
+        <Input
+          disableUnderline={true}
+          placeholder={translations.placeholder}
+          value={currentRefinement}
+          autoComplete="off"
+          inputProps={{
+            "aria-label": "Search"
+          }}
+          fullWidth={true}
+          autoFocus={true}
+          className={classes.input}
+          id="input_search"
+          onChange={event => refine(event.currentTarget.value)}
+        />
+        <div className={classes.side} />
+        <IconButton
+          aria-label="Type a job occupation..."
+          aria-controls="menu-appbar"
+          aria-haspopup="true"
+          color="inherit"
+          onClick={() => history.push("/")}
+        >
+          <CloseIcon />
+        </IconButton>
+      </Toolbar>
+    </AppBar>
   );
 };
 

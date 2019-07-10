@@ -11,17 +11,13 @@ const useStyles = makeStyles(theme => ({
   appBar: {
     boxShadow: "none",
     color: "#000000de",
-    backgroundColor: "transparent",
-    padding: "20px"
-  },
-  menuButton: {
-    marginRight: theme.spacing(2)
+    backgroundColor: "white",
+    padding: theme.spacing(2)
   },
   title: {
     flexGrow: 1,
     width: "10px"
-  },
-  logo: {}
+  }
 }));
 
 export default function MenuAppBar({ logo, actions, history, children }) {
@@ -29,7 +25,7 @@ export default function MenuAppBar({ logo, actions, history, children }) {
 
   return (
     <div className={classes.root}>
-      <AppBar position="fixed" className={classes.appBar}>
+      <AppBar className={classes.appBar}>
         {children ? (
           React.cloneElement(children)
         ) : (

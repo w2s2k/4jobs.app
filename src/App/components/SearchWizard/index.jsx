@@ -1,10 +1,12 @@
 import React from "react";
-import { SearchBox } from "../";
+import { SearchBox, SearchHit } from "../";
 import { InstantSearch } from "react-instantsearch/dom";
 import { makeStyles } from "@material-ui/core/styles";
 
 const useStyles = makeStyles(theme => ({
-  header: {}
+  header: {
+    paddingBottom: theme.spacing(8)
+  }
 }));
 
 export default ({ translations, history }) => {
@@ -16,9 +18,12 @@ export default ({ translations, history }) => {
       appId="MNUZEV34A4"
       className="container-fluid"
     >
-      <div className={classes.header}>
+      <header className={classes.header}>
         <SearchBox history={history} translations={translations} />
-      </div>
+      </header>
+      <main>
+        <SearchHit />
+      </main>
     </InstantSearch>
   );
 };
