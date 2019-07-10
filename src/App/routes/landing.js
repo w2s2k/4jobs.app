@@ -1,5 +1,5 @@
 import HomeIcon from "@material-ui/icons/Home";
-import { LandingPage } from "../../containers";
+import { LandingPage } from "../containers";
 import SearchIcon from "@material-ui/icons/Search";
 
 const Landing = {
