@@ -18,9 +18,9 @@ function AppShell(props) {
                     key={index}
                     exact={exact}
                     path={path}
-                    component={() => (
+                    component={history => (
                       <>
-                        <Component />
+                        <Component history={history.history} />
                         {/**
                          *  Navigation types in ('btnav',lfdrawer')
                          *  Navigation can access route history via props, to siwtch between routes path

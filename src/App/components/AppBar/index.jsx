@@ -23,13 +23,17 @@ const useStyles = makeStyles(theme => ({
   logo: {}
 }));
 
-export default function MenuAppBar({ logo, appName, actions, history }) {
+export default function MenuAppBar({ logo, actions, history, children }) {
   const classes = useStyles();
 
   return (
     <div className={classes.root}>
       <AppBar position="fixed" className={classes.appBar}>
-        <ToolBar history={history} logo={logo} actions={actions} />
+        {children ? (
+          React.cloneElement(children)
+        ) : (
+          <ToolBar history={history} logo={logo} actions={actions} />
+        )}
       </AppBar>
     </div>
   );

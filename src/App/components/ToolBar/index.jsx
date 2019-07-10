@@ -6,11 +6,10 @@ import IconButton from "@material-ui/core/IconButton";
 
 const useStyles = makeStyles(theme => ({
   title: {
-    flexGrow: 1,
-    width: "10px"
+    flexGrow: 1
   },
   logo: {
-    width: "10vh",
+    height: "10vh",
     paddingTop: "10px"
   }
 }));

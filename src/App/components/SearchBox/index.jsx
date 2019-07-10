@@ -1,12 +1,21 @@
 import React from "react";
 import Input from "@material-ui/core/Input";
+import Toolbar from "@material-ui/core/Toolbar";
+import IconButton from "@material-ui/core/IconButton";
+import CloseIcon from "@material-ui/icons/Close";
 import { connectSearchBox } from "react-instantsearch-dom";
 import { makeStyles } from "@material-ui/core/styles";
 import "./style.css";
 
+import { AppBar } from "../";
+
 const useStyles = makeStyles(theme => ({
+  side: {
+    flexGrow: 1
+  },
   input: {
-    fontSize: theme.spacing(6)
+    fontSize: theme.spacing(6),
+    paddingTop: "20px"
   }
 }));
 
@@ -14,25 +23,40 @@ const SearchBox = ({
   translations,
   currentRefinement,
   isSearchStalled,
-  refine
+  refine,
+  history
 }) => {
   const classes = useStyles();
   return (
     <form noValidate action="" role="search" className={classes.form}>
-      <Input
-        disableUnderline={true}
-        placeholder={translations.placeholder}
-        type="search"
-        value={currentRefinement}
-        inputProps={{
-          "aria-label": "Search"
-        }}
-        fullWidth={true}
-        autoFocus={true}
-        className={classes.input}
-        id="input_search"
-        onChange={event => refine(event.currentTarget.value)}
-      />
+      <AppBar>
+        <Toolbar>
+          <Input
+            disableUnderline={true}
+            placeholder={translations.placeholder}
+            type="search"
+            value={currentRefinement}
+            inputProps={{
+              "aria-label": "Search"
+            }}
+            fullWidth={true}
+            autoFocus={true}
+            className={classes.input}
+            id="input_search"
+            onChange={event => refine(event.currentTarget.value)}
+          />
+          <div className={classes.side} />
+          <IconButton
+            aria-label="Type a job title..."
+            aria-controls="menu-appbar"
+            aria-haspopup="true"
+            color="inherit"
+            onClick={() => history.push("/")}
+          >
+            <CloseIcon />
+          </IconButton>
+        </Toolbar>
+      </AppBar>
     </form>
   );
 };

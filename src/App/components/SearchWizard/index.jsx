@@ -4,12 +4,10 @@ import { InstantSearch } from "react-instantsearch/dom";
 import { makeStyles } from "@material-ui/core/styles";
 
 const useStyles = makeStyles(theme => ({
-  header: {
-    marginTop: theme.spacing(12)
-  }
+  header: {}
 }));
 
-export default ({ translations }) => {
+export default ({ translations, history }) => {
   const classes = useStyles();
   return (
     <InstantSearch
@@ -19,7 +17,7 @@ export default ({ translations }) => {
       className="container-fluid"
     >
       <div className={classes.header}>
-        <SearchBox translations={translations} />
+        <SearchBox history={history} translations={translations} />
       </div>
     </InstantSearch>
   );

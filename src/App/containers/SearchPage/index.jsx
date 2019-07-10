@@ -10,14 +10,17 @@ const useStyles = makeStyles(theme => ({
   }
 }));
 
-export default () => {
+export default ({ history }) => {
   const classes = useStyles();
   return (
     <Grid container className={classes.root}>
       <Grid item xs={1} />
       <Grid item xs={10}>
         <Grid container justify="center">
-          <SearchWizard translations={{ placeholder: "Your Job" }} />
+          <SearchWizard
+            history={history}
+            translations={{ placeholder: "Your Job" }}
+          />
         </Grid>
       </Grid>
       <Grid item xs={1} />
