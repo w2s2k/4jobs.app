@@ -1,27 +1,21 @@
 import React from "react";
-import { makeStyles } from "@material-ui/core/styles";
-import Grid from "@material-ui/core/Grid";
 import KeyboardEventHandler from "react-keyboard-event-handler";
 
 import { SearchWizard } from "../../components";
+import './style.css'
 
-const useStyles = makeStyles(theme => ({
-  root: {
-    flexGrow: 1
-  }
-}));
-
-export default ({ history, eventKey }) => {
-  const classes = useStyles();
+export default ({ history }) => {
   return (
-    <KeyboardEventHandler
+    <section>
+        <KeyboardEventHandler
             handleKeys={["esc"]}
             onKeyEvent={key => history.push("/")}
-          >
+          />
             <SearchWizard
               history={history}
               translations={{ placeholder: "Type a job occupation..." }}
             />
-          </KeyboardEventHandler>
+    </section>
+    
   );
 };
