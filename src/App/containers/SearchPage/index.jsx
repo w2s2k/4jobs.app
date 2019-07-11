@@ -14,11 +14,7 @@ const useStyles = makeStyles(theme => ({
 export default ({ history, eventKey }) => {
   const classes = useStyles();
   return (
-    <Grid container className={classes.root}>
-      <Grid item xs={1} />
-      <Grid item xs={10}>
-        <Grid container justify="center">
-          <KeyboardEventHandler
+    <KeyboardEventHandler
             handleKeys={["esc"]}
             onKeyEvent={key => history.push("/")}
           >
@@ -27,9 +23,5 @@ export default ({ history, eventKey }) => {
               translations={{ placeholder: "Type a job occupation..." }}
             />
           </KeyboardEventHandler>
-        </Grid>
-      </Grid>
-      <Grid item xs={1} />
-    </Grid>
   );
 };

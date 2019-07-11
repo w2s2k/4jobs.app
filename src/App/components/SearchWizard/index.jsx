@@ -11,7 +11,7 @@ import { SearchBox, SearchHit } from '../'
 
 const useStyles = makeStyles(theme => ({
   root: {
-    padding: theme.spacing(8)
+    
   }
 }));
 

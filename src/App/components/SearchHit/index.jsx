@@ -10,7 +10,7 @@ import {
 
 const useStyles = makeStyles(theme => ({
   article: {
-    padding: theme.spacing(2)
+    paddingBottom: theme.spacing(2)
   },
   title: {
     marginBlockEnd:0
@@ -20,8 +20,13 @@ const useStyles = makeStyles(theme => ({
     marginBlockEnd:0
   },
   description: {
-    marginBlockStart:theme.spacing(2),
+    textAlign:'justify'
   },
+  root:{
+    paddingLeft: theme.spacing(5),
+    paddingRight: theme.spacing(5),
+    marginTop:theme.spacing(15),
+  }
 }));
 
 
@@ -29,13 +34,13 @@ const Hits = ({ hits }) => {
   
   const classes = useStyles();
   return(
-    <ol>
+    <section className={classes.root}>
       {hits.map((hit, key) => (
         <article className={classes.article} key={key}>
           <Hit hit={hit}/>
         </article>
       ))}
-    </ol>
+    </section>
   );
 };
 
