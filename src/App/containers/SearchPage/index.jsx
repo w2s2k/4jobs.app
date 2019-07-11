@@ -2,7 +2,6 @@ import React from "react";
 import KeyboardEventHandler from "react-keyboard-event-handler";
 
 import { SearchWizard } from "../../components";
-import './style.css'
 
 export default ({ history }) => {
   return (
