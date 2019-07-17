@@ -5,7 +5,6 @@ import IconButton from "@material-ui/core/IconButton";
 import CloseIcon from "@material-ui/icons/Close";
 import { connectSearchBox } from "react-instantsearch-dom";
 import { makeStyles } from "@material-ui/core/styles";
-import "./style.css";
 
 import { AppBar } from "../";
 
