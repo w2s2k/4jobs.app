@@ -4,15 +4,16 @@ import { HashRouter as Router, Route } from "react-router-dom";
 
 import ShellContent from "./ShellContent";
 import { AppBar } from "../";
+
 function AppShell(props) {
-  const { routes, navtype, theme, logo } = props;
+  const { containers, navtype, theme, logo } = props;
   return (
     <MuiThemeProvider theme={theme}>
       <Router>
         <>
           <ShellContent>
             <>
-              {routes.map(
+              {containers.map(
                 ({ path, Component, exact, isNav, actions }, index) => (
                   <Route
                     key={index}
@@ -23,7 +24,7 @@ function AppShell(props) {
                         <Component history={history.history} />
                         {/**
                          *  Navigation types in ('btnav',lfdrawer')
-                         *  Navigation can access route history via props, to siwtch between routes path
+                         *  Navigation can access route history via props, to siwtch between containers path
                          */}
                         {isNav && actions && (
                           <Route

@@ -1,6 +1,6 @@
 import React from "react";
 import "./App.css";
-import ROUTES from "./routes";
+import CONTAINERS from "./containers";
 import { AppShell } from "./components";
 import theme from "./theme";
 
@@ -8,8 +8,7 @@ import logo from "./assets/img/logo.png";
 function App() {
   return (
     <AppShell
-      /* Route Item { title, path, icon, component } */
-      routes={ROUTES}
+      containers={CONTAINERS}
       theme={theme}
       logo={logo}
     />

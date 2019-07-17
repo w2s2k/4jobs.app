@@ -1,4 +1,9 @@
-import LandingPage from "./LandingPage";
-import SearchPage from "./SearchPage";
+import Portal from "./Portal";
+import Discover from "./Discover";
 
-export { LandingPage, SearchPage };
+export { Portal, Discover };
+
+export default [
+    Portal,
+    Discover
+]
