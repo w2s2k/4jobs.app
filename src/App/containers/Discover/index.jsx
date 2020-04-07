@@ -6,7 +6,7 @@ import { SearchWizard } from "../../components";
 export default {
     title: "Discover",
     path: "/discover",
-    exact: false,
+    exact: true,
     Icon: SearchIcon,
     Component:  ({ history }) => {
       return (

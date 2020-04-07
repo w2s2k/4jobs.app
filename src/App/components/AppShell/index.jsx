@@ -1,6 +1,6 @@
 import React from "react";
 import { MuiThemeProvider } from "@material-ui/core/styles";
-import { HashRouter as Router, Route } from "react-router-dom";
+import { HashRouter as Router, Route, Switch } from "react-router-dom";
 
 import ShellContent from "./ShellContent";
 import { AppBar } from "../";
@@ -12,16 +12,15 @@ function AppShell(props) {
       <Router>
         <>
           <ShellContent>
-            <>
+            <Switch>
               {containers.map(
-                ({ path, Component, exact, isNav, actions }, index) => (
+                ({ path, Component, isNav, actions }, index) => (
                   <Route
                     key={index}
-                    exact={exact}
                     path={path}
-                    component={history => (
+                    component={(props) => (
                       <>
-                        <Component history={history.history} />
+                        <Component {...props} />
                         {/**
                          *  Navigation types in ('btnav',lfdrawer')
                          *  Navigation can access route history via props, to siwtch between containers path
@@ -45,7 +44,7 @@ function AppShell(props) {
                   />
                 )
               )}
-            </>
+            </Switch>
           </ShellContent>
         </>
       </Router>

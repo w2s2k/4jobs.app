@@ -8,5 +8,6 @@ import ToolBar from "./ToolBar";
 import UrlSync from "./UrlSync";
 import SearchBox from "./SearchBox";
 import SearchHit from "./SearchHit";
+import ListView from "./ListView";
 
-export { AppShell, BGImage, SearchWizard, FullGrid, AppBar, Button, ToolBar, UrlSync, SearchBox, SearchHit };
+export { AppShell, BGImage, SearchWizard, FullGrid, AppBar, Button, ToolBar, UrlSync, SearchBox, SearchHit, ListView };
