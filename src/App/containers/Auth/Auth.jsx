@@ -58,7 +58,7 @@ export default function SimplePaper() {
         spacing={0}
         className={classes.root}
       >
-        <Grid item container justify="center" xs={12} md={4} lg={4} xl={3}>
+        <Grid item container justify="center" xs={12} md={3} lg={3} xl={3}>
           <Paper className={classes.paper} elevation={3}>
             <img alt="logo" src={logo} className={classes.logo} />
             <Typography
