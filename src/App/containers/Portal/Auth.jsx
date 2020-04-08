@@ -24,7 +24,7 @@ const useStyles = makeStyles((theme) => ({
         marginBottom: theme.spacing(4),
     },
     signUpButton: {
-        marginTop: theme.spacing(12),
+        marginTop: theme.spacing(9),
     },
     signInpButton: {
         marginTop: theme.spacing(2),
