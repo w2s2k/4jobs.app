@@ -16,10 +16,17 @@ const useStyles = makeStyles((theme) => ({
   logo: {
     height: theme.spacing(6),
     marginTop: theme.spacing(6),
-    marginBottom: theme.spacing(2),
+    marginBottom: theme.spacing(7),
   },
-  signUpButton: {
+  actions: {
     marginTop: theme.spacing(9),
+    [theme.breakpoints.down("sm")]: {
+      position: "absolute",
+      padding: theme.spacing(6),
+      bottom: 0,
+      left: 0,
+      right: 0,
+    },
   },
   signInpButton: {
     marginTop: theme.spacing(2),
@@ -38,28 +45,48 @@ export default function SimplePaper() {
     const classes = useStyles();
 
     return (
-            <Grid
-                container
-                direction="column"
-                justify="center"
-                alignItems="center"
-                spacing={0}
-                className={classes.root}
+      <Grid
+        container
+        direction="column"
+        justify="center"
+        alignItems="center"
+        spacing={0}
+        className={classes.root}
+      >
+        <Grid item container justify="center" xs={12} md={4} lg={4} xl={3}>
+          <Paper className={classes.paper} elevation={3}>
+            <img alt="logo" src={logo} className={classes.logo} />
+            <Typography
+              className={classes.description}
+              align="center"
+              variant="body1"
+              component="p"
             >
-            <Grid item container justify="center" xs={12} md={4} lg={4} xl={3}>
-                    <Paper className={classes.paper} elevation={3} >
-                        <img alt="logo" src={logo} className={classes.logo} />
-                        <Typography className={classes.description} align="center" variant="body1" component="p">
-                            Mauris nec rhoncus iaculis tincidunt. Libero habitant purus, pretium amet dolor dolorac elementum lectus metus vestibulum sit.
-                        </Typography>
-                        <Button className={classes.signUpButton} size="large" fullWidth variant="contained" color="primary">
-                            Sing Up
-                        </Button>
-                        <Button className={classes.signInpButton} size="large" fullWidth variant="outlined" color="secondary">
-                            Log In
-                        </Button>
-                    </Paper>
-                </Grid>
-            </Grid>
+              Mauris nec rhoncus iaculis tincidunt. Libero habitant purus,
+              pretium amet dolor dolorac elementum lectus metus vestibulum
+              sit.
+            </Typography>
+            <div className={classes.actions}>
+              <Button
+                size="large"
+                fullWidth
+                variant="contained"
+                color="primary"
+              >
+                Sing Up
+              </Button>
+              <Button
+                className={classes.signInpButton}
+                size="large"
+                fullWidth
+                variant="outlined"
+                color="secondary"
+              >
+                Log In
+              </Button>
+            </div>
+          </Paper>
+        </Grid>
+      </Grid>
     );
 }
