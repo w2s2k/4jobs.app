@@ -56,7 +56,7 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "publish": "yarn build && fireabse deploy",
+    "hosting": "yarn build && firebase deploy",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "commitlog": " git add CHANGELOG.md && git commit -m 'updated CHANGELOG.md'",
