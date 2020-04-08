@@ -9,8 +9,7 @@ const useStyles = makeStyles({
     root: {
         flexGrow: 1,
         background: "transparent",
-        paddingLeft: 0,
-        paddingRight: 0,
+        padding: 0,
     }
 });
 
