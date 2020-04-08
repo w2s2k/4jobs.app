@@ -33,10 +33,15 @@ export default createMuiTheme({
       },
     },
     overrides: {
+      MuiInput: {
+        input: {
+          fontSize: 20  
+        }
+      },
       MuiMobileStepper:{
         dot:{
-          width: 10,
-          height: 10,
+          width: 15,
+          height: 15,
           margin: '0 5px'
         }
       }
