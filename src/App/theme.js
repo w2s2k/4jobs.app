@@ -32,4 +32,13 @@ export default createMuiTheme({
         contrastText: '#000',
       },
     },
+    overrides: {
+      MuiMobileStepper:{
+        dot:{
+          width: 10,
+          height: 10,
+          margin: '0 5px'
+        }
+      }
+    }
   });
