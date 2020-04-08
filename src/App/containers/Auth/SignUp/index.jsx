@@ -13,6 +13,11 @@ import {
 import { Stepper } from '../../../components'
 import Grid from '@material-ui/core/Grid'
 import Agreements from './Agreements';
+import Account from './Account';
+import Name from './Name';
+import Password from './Password';
+import VerifyAccount from './VerifyAccount';
+import Photo from './Photo';
 
 
 const useStyles = makeStyles((theme) => ({
@@ -24,23 +29,16 @@ const useStyles = makeStyles((theme) => ({
     marginTop: theme.spacing(6),
     marginBottom: theme.spacing(7),
   },
-  actions: {
-    marginTop: theme.spacing(9),
-    [theme.breakpoints.down("sm")]: {
-      position: "absolute",
-      padding: theme.spacing(4),
-      bottom: 0,
-      left: 0,
-      right: 0,
-    },
-  },
   signInpButton: {
     marginTop: theme.spacing(2),
   },
   paper: {
-    padding: theme.spacing(4),
+    paddingTop: theme.spacing(2),
+    paddingLeft: theme.spacing(4),
+    paddingRight: theme.spacing(4),
     [theme.breakpoints.down("sm")]: {
       borderRadius: 0,
+      height:"100%"
     },
   },
   description: {
@@ -48,7 +46,8 @@ const useStyles = makeStyles((theme) => ({
     fontWeight: 'normal',
     lineHeight: '150%',
     fontSize: '20px',
-    color: '#919095'
+    color: '#919095',
+    marginBottom: theme.spacing(3),
   },
   title: {
     marginTop: theme.spacing(2),
@@ -74,18 +73,14 @@ export default {
   Icon: HomeIcon,
   Component: () => {
     const classes = useStyles();
-    const steps = [
-      {
-        title: Agreements['title'],
-        description: Agreements['description'],
-        Component: Agreements['Component']
-      },
-      {
-        title: Agreements['title'],
-        description: Agreements['description'],
-        Component: Agreements['Component']
-      },
-    ];
+    
+    const steps = [Agreements, Name, Account, Password, VerifyAccount, Photo].map((step)=>{
+      return {
+        title: step['title'],
+        description: step['description'],
+        Component: step['Component']
+      }
+    });
 
     const [valid, setValid] = React.useState(false);
 
@@ -97,13 +92,12 @@ export default {
 
     const handleNext = () => {
       setActiveStep(prevActiveStep => {
-        
         let nextActiveStep = prevActiveStep;
         console.log({ nextActiveStep, total: steps.length })
         if (steps.length > prevActiveStep + 1){
           nextActiveStep = prevActiveStep + 1;
         }
-        return nextActiveStep
+        return nextActiveStep;
       });
     };
 
@@ -120,7 +114,7 @@ export default {
       spacing={0}
       className={classes.root}
     >
-      <Grid item container justify="center" xs={12} md={4} lg={4} xl={3}>
+      <Grid item container justify="center" xs={12} md={3} lg={3} xl={3}>
         <Paper className={classes.paper} elevation={3}>
           {activeStep===0 &&
             <L to="/">
@@ -148,19 +142,7 @@ export default {
           >
             {steps[activeStep]['description']}
                     </Typography>
-          <Component handleValid={handleValid} />
-          <div className={classes.actions}>
-            <Button
-              size="large"
-              fullWidth
-              variant="contained"
-              color="primary"
-              onClick={handleNext}
-              disabled={!valid}
-            >
-              I agree
-              </Button>
-          </div>
+          <Component valid={valid} handleNext={handleNext} handleValid={handleValid} />
         </Paper>
       </Grid>
     </Grid>;
