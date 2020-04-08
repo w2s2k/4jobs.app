@@ -20,14 +20,14 @@ export default createMuiTheme({
     },
     palette: {
       primary: {
-        light: '#637bfe',
-        main: '#367BF0',
-        dark: '#2a3eb1',
+        light: '#B3E5FC',
+        main: '#03A9F4',
+        dark: '#0288D1',
         contrastText: '#fff',
       },
       secondary: {
         light: '#ffc400',
-        main: '#ffcf33',
+        main: '#FAFAFA',
         dark: '#b28900',
         contrastText: '#000',
       },
