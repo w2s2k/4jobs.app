@@ -1,5 +1,6 @@
 {
   "projects": {
-    "staging-01": "stage-01-4jobs"
+    "staging-01": "stage-01-4jobs",
+    "default": "stage-01-4jobs"
   }
 }
