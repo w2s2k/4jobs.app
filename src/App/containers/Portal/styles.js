@@ -10,11 +10,8 @@ export default makeStyles({
     bottom: 0
   },
   centerContent: {
-    textAlign: "center",
-    position: "absolute",
-    top: "50%",
-    left: "50%",
-    transform: "translateX(-50%) translateY(-50%)",
-    zIndex: "9999"
+    flexDirection: "column",
+      justifyContent: "center",
+  display: "flex",
   }
 });
