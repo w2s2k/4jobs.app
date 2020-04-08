@@ -1,7 +1,7 @@
-import Portal from "./Portal";
+import Auth from "./Auth";
 
-export { Portal };
+export { Auth };
 
 export default [
-    Portal,
+    Auth,
 ]
