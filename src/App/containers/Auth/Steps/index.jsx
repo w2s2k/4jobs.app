@@ -90,7 +90,7 @@ export default function SimplePaper() {
     >
       <Grid item container justify="center" xs={12} md={4} lg={4} xl={3}>
         <Paper className={classes.paper} elevation={3}>
-          <Stepper steps={["Select campaign settings", "Create an ad group", "Create an ad"]} />
+          <Stepper initStep={1} steps={["Select campaign settings", "Create an ad group", "Create an ad"]} />
           <Typography
             className={classes.title}
             align="left"
