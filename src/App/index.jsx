@@ -4,7 +4,7 @@ import CONTAINERS from "./containers";
 import { AppShell } from "./components";
 import theme from "./theme";
 
-import logo from "./assets/img/logo.png";
+import logo from "./assets/img/logo.svg";
 function App() {
   return (
     <AppShell
