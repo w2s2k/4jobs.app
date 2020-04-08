@@ -20,8 +20,8 @@ const useStyles = makeStyles((theme) => ({
     },
     logo:{
         height: theme.spacing(6),
-        marginTop: theme.spacing(7),
-        marginBottom: theme.spacing(4),
+        marginTop: theme.spacing(6),
+        marginBottom: theme.spacing(2),
     },
     signUpButton: {
         marginTop: theme.spacing(9),
