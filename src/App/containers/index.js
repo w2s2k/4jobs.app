@@ -1,9 +1,7 @@
 import Portal from "./Portal";
-import Discover from "./Discover";
 
-export { Portal, Discover };
+export { Portal };
 
 export default [
     Portal,
-    Discover
 ]
