@@ -71,7 +71,7 @@ export default {
             {activeStep === 0 && (
               <L to="/">
                 <IconButton edge="start" size="small">
-                  <ArrowBack style={{ fontSize: 35 }} />
+                  <ArrowBack className={classes.backArrow} />
                 </IconButton>
               </L>
             )}
@@ -80,19 +80,20 @@ export default {
                 handleBack={handleBack}
                 activeStep={activeStep}
                 steps={steps}
+                classes={{ backArrow: classes.backArrow }}
               />
             )}
             <Typography
               className={classes.title}
               align="left"
-              variant="h2"
+              variant="h3"
               gutterBottom
             >
               {steps[activeStep]["title"]}
             </Typography>
             <Typography
               className={classes.description}
-              variant="subtitle1"
+              variant="h6"
               align="left"
               gutterBottom
             >

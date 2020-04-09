@@ -15,6 +15,7 @@ export default {
         <div className={classes.content}>
           <TextField
             className={classes.field}
+            fullWidth
             id="standard-basic"
             label="Email or Phone Number"
             placeholder="Enter your email or phone number"

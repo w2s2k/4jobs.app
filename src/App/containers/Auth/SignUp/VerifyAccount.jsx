@@ -10,6 +10,7 @@ export default {
       <Fragment>
         <TextField
           className={classes.field}
+          fullWidth
           id="standard-basic"
           label="Confirm Code"
           placeholder="Enter the code you received here"

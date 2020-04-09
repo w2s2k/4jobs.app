@@ -1,6 +1,9 @@
-import { createMuiTheme } from '@material-ui/core/styles';
+import {
+  createMuiTheme,
+  responsiveFontSizes
+} from '@material-ui/core/styles';
 
-export default createMuiTheme({
+export default responsiveFontSizes(createMuiTheme({
     typography: {
       // Use the system font instead of the default Roboto font.
       fontFamily: [
@@ -40,10 +43,10 @@ export default createMuiTheme({
       },
       MuiMobileStepper:{
         dot:{
-          width: 15,
-          height: 15,
-          margin: '0 5px'
+          width: 13,
+          height: 13,
+          margin: '0 7px'
         }
       }
     }
-  });
+  }));

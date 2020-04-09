@@ -12,22 +12,19 @@ const useStyles = makeStyles({
     }
 });
 
-export default function DotsMobileStepper({ activeStep, steps, handleBack}) {
-    const classes = useStyles();
-
-
+export default function DotsMobileStepper({ activeStep, steps, handleBack,classes}) {
+    const clases = useStyles();
     const maxSteps = steps.length;
-
     return (
         <MobileStepper
             variant={activeStep===0 ? '' : 'dots'}
             steps={maxSteps}
             position="static"
             activeStep={activeStep}
-            className={classes.root}
+            className={clases.root}
             backButton={ activeStep ?
                 <IconButton edge='start' size="small" onClick={handleBack} disabled={activeStep === 0}>
-                    <ArrowBack style={{ fontSize: 35 }} />
+                    <ArrowBack className={classes.backArrow} />
                 </IconButton>
                 : <IconButton disabled size="small" />
             }

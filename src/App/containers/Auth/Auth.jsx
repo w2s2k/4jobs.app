@@ -16,8 +16,12 @@ const useStyles = makeStyles((theme) => ({
     height: "100%",
   },
   description: {
+    fontStyle: "normal",
+    fontWeight: "normal",
+    lineHeight: "140%",
+    fontSize: "18px",
     color: "#FAFAFA",
-    marginBottom: theme.spacing(5),
+    marginBottom: theme.spacing(1),
   },
   logo: {
     height: theme.spacing(6),
@@ -29,15 +33,19 @@ const useStyles = makeStyles((theme) => ({
     textAlign: "center",
     background: "black",
     padding: theme.spacing(4),
+    paddingTop: theme.spacing(2),
     minHeight: theme.spacing(60),
+    maxWidth: "555px",
     [theme.breakpoints.down("sm")]: {
       borderRadius: 0,
+      padding: theme.spacing(2.5),
+      paddingTop: theme.spacing(1),
     },
-    overflowx: "hidden",
   },
   actions: {
     position: "absolute",
     padding: theme.spacing(4),
+    paddingBottom: theme.spacing(12),
     backgroundColor: "black",
     [theme.breakpoints.down("sm")]: {
       position: "fixed",
@@ -45,6 +53,9 @@ const useStyles = makeStyles((theme) => ({
     bottom: 0,
     left: 0,
     right: 0,
+    "& button": {
+      fontSize: "1.2rem",
+    },
   },
   signInpButton: {
     marginTop: theme.spacing(2),

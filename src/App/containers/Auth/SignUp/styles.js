@@ -4,21 +4,43 @@ import {
 
 export default makeStyles((theme) => ({
   root: {
-    overflowx: "hidden",
   },
   paper: {
     position: "relative",
     padding: theme.spacing(4),
+    paddingTop: theme.spacing(2),
     minHeight: theme.spacing(60),
+    maxWidth: "555px",
     [theme.breakpoints.down("sm")]: {
       borderRadius: 0,
-    },
-    overflowx: "hidden",
+      padding: theme.spacing(2.5),
+        paddingTop: "14px",
+    }
   },
   content: {
-    paddingBottom: theme.spacing(10),
+    paddingBottom: theme.spacing(5),
+      '& .MuiTextField-root': {
+        margin: theme.spacing(1),
+        marginLeft: 0,
+      },
+      '& .MuiFormLabel-root': {
+        fontSize: '1rem'
+      },
+    [theme.breakpoints.down("sm")]: {
+      paddingBottom: theme.spacing(10),
+        '& .MuiTextField-root': {
+          margin: theme.spacing(1.8),
+          marginLeft: 0,
+        },
+        '& .MuiFormLabel-root': {
+          fontSize: '1.3rem'
+        },
+    },
+    display: 'flex',
+    flexWrap: 'wrap',
   },
   actions: {
+    paddingTop: theme.spacing(2),
     position: "absolute",
     padding: theme.spacing(4),
     backgroundColor: "white",
@@ -28,15 +50,17 @@ export default makeStyles((theme) => ({
     bottom: 0,
     left: 0,
     right: 0,
+    '& .MuiButton-containedSizeLarge': {
+      fontSize: '1.2rem'
+    },
   },
   social: {},
   description: {
     fontStyle: "normal",
     fontWeight: "normal",
-    lineHeight: "150%",
-    fontSize: "20px",
-    color: "#919095",
-    marginBottom: theme.spacing(3),
+    lineHeight: "140%",
+    fontSize: "18px",
+    marginBottom: theme.spacing(1),
   },
   description2: {
     fontStyle: "normal",
@@ -48,29 +72,40 @@ export default makeStyles((theme) => ({
     marginBottom: theme.spacing(2),
   },
   title: {
-    marginTop: theme.spacing(2),
+    marginTop: "14px",
     fontStyle: "normal",
     fontWeight: "bold",
     lineHeight: "47px",
-    fontSize: "40px",
   },
-  label: {
+  agree: {
     fontStyle: "normal",
     fontWeight: "normal",
-    lineHeight: "150%",
-    fontSize: "16px",
   },
   links: {
-    marginBottom: theme.spacing(3),
+    marginBottom: theme.spacing(2),
+    fontSize: "18px",
+    padding:0,
+    '& li': {
+      paddingTop: 10,
+      fontSize: "18px",
+       fontStyle: "normal",
+         fontWeight: "normal",
+    }
   },
-  field: {
-    width: "100%",
+  
+  backArrow:{
+    fontSize:25,
+    color:"black"
   },
   gmail: {
     marginLeft: theme.spacing(1),
   },
   instructions: {
     flexGrow: 1,
+    '& .MuiListItem-root':{
+      paddingBottom: 0,
+      paddingTop: 5,
+    }
   },
   itemIcon: {
     minWidth: 25,

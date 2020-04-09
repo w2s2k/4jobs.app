@@ -16,47 +16,50 @@ export default {
       
     return (
       <Fragment>
-        <TextField
-          className={classes.field}
-          id="standard-basic"
-          label="Password"
-          placeholder="Enter a strong password"
-        />
-        <div className={classes.instructions}>
-          <Grid container>
-            <Grid item xs={6} sm={6}>
-              <ListItem disableGutters>
-                <ListItemIcon className={classes.itemIcon}>
-                  <CheckCircleIcon />
-                </ListItemIcon>
-                <ListItemText primary="lowercase" />
-              </ListItem>
+        <div className={classes.content}>
+          <TextField
+            className={classes.field}
+            fullWidth
+            id="standard-basic"
+            label="Password"
+            placeholder="Enter a strong password"
+          />
+          <div className={classes.instructions}>
+            <Grid container>
+              <Grid item xs={6} sm={6}>
+                <ListItem disableGutters>
+                  <ListItemIcon className={classes.itemIcon}>
+                    <CheckCircleIcon />
+                  </ListItemIcon>
+                  <ListItemText primary="lowercase" />
+                </ListItem>
+              </Grid>
+              <Grid item xs={6} sm={6}>
+                <ListItem disableGutters>
+                  <ListItemIcon className={classes.itemIcon}>
+                    <CheckCircleIcon />
+                  </ListItemIcon>
+                  <ListItemText primary="uppercase" />
+                </ListItem>
+              </Grid>
+              <Grid item xs={6} sm={6}>
+                <ListItem disableGutters>
+                  <ListItemIcon className={classes.itemIcon}>
+                    <CheckCircleIcon />
+                  </ListItemIcon>
+                  <ListItemText primary="numbers (0-9)" />
+                </ListItem>
+              </Grid>
+              <Grid item xs={6} sm={6}>
+                <ListItem disableGutters>
+                  <ListItemIcon className={classes.itemIcon}>
+                    <CheckCircleIcon />
+                  </ListItemIcon>
+                  <ListItemText primary="8+ characters" />
+                </ListItem>
+              </Grid>
             </Grid>
-            <Grid item xs={6} sm={6}>
-              <ListItem disableGutters>
-                <ListItemIcon className={classes.itemIcon}>
-                  <CheckCircleIcon />
-                </ListItemIcon>
-                <ListItemText primary="uppercase" />
-              </ListItem>
-            </Grid>
-            <Grid item xs={6} sm={6}>
-              <ListItem disableGutters>
-                <ListItemIcon className={classes.itemIcon}>
-                  <CheckCircleIcon />
-                </ListItemIcon>
-                <ListItemText primary="numbers (0-9)" />
-              </ListItem>
-            </Grid>
-            <Grid item xs={6} sm={6}>
-              <ListItem disableGutters>
-                <ListItemIcon className={classes.itemIcon}>
-                  <CheckCircleIcon />
-                </ListItemIcon>
-                <ListItemText primary="8+ characters" />
-              </ListItem>
-            </Grid>
-          </Grid>
+          </div>
         </div>
         <div className={classes.actions}>
           <Button
