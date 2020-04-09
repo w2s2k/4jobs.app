@@ -9,6 +9,7 @@ import UrlSync from "./UrlSync";
 import SearchBox from "./SearchBox";
 import SearchHit from "./SearchHit";
 import Stepper from "./Stepper";
+import PasswordField from "./Password";
 
 export {
     AppShell,
@@ -21,5 +22,6 @@ export {
     UrlSync,
     SearchBox,
     SearchHit,
-    Stepper
+    Stepper,
+    PasswordField
 };
