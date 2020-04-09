@@ -2,23 +2,27 @@ import React from "react";
 import Typography from "@material-ui/core/Typography";
 import TextField from '@material-ui/core/TextField';
 import Button from '@material-ui/core/Button';
-
 import Facebook from '../../../assets/img/facebook.svg';
 import Gmail from '../../../assets/img/gmail.svg';
+
+
 
 export default {
   title: "How you want to register?",
   description: "Authentication via mobile phone number or via email address",
-  Component: ({ valid, handleNext, classes }) => {
+  Component: ({ values, fields, validationSchema, handleBlur, handleChange, valid, handleValid, handleNext, classes }) => {
     return (
       <form>
         <div className={classes.content}>
           <TextField
             className={classes.field}
             fullWidth
-            id="standard-basic"
-            label="Email or Phone Number"
-            placeholder="Enter your email or phone number"
+            name={'userName'}
+            value={values.userName}
+            label={fields.userName.label}
+            placeholder={fields.userName.placeholder}
+            onBlur={handleBlur}
+            onChange={handleChange}
           />
         </div>
         <div className={classes.actions}>

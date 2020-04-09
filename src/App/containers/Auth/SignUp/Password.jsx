@@ -6,23 +6,25 @@ import Grid from "@material-ui/core/Grid";
 import ListItem from "@material-ui/core/ListItem";
 import ListItemIcon from "@material-ui/core/ListItemIcon";
 import ListItemText from "@material-ui/core/ListItemText";
-
+import { PasswordField} from '../../../components'
 
 export default {
   title: "Pick a password",
   description:
     "Please create a password using the security guides lines below.",
-  Component: ({ valid, handleValid, handleNext, classes }) => {
+  Component: ({ values, fields, validationSchema, handleBlur, handleChange, valid, handleValid, handleNext, classes }) => {
       
     return (
       <Fragment>
         <div className={classes.content}>
-          <TextField
-            className={classes.field}
-            fullWidth
-            id="standard-basic"
-            label="Password"
-            placeholder="Enter a strong password"
+          <PasswordField
+            classes={classes}
+            name={'password'}
+            value={values.password}
+            label={fields.password.label}
+            placeholder={fields.password.placeholder}
+            onBlur={handleBlur}
+            onChange={handleChange}
           />
           <div className={classes.instructions}>
             <Grid container>

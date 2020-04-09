@@ -1,113 +1,28 @@
-import React from "react";
 import HomeIcon from "@material-ui/icons/Home";
-import Paper from "@material-ui/core/Paper";
-import Typography from "@material-ui/core/Typography";
-import IconButton from "@material-ui/core/IconButton";
-import ArrowBack from "@material-ui/icons/ArrowBack";
-import {
-  Link as L
-} from "react-router-dom";
+import { connect } from "react-redux";
+import SignUp from './SignUp'
 
-import { Stepper } from '../../../components'
-import Grid from '@material-ui/core/Grid'
-import Agreements from './Agreements';
-import Account from './Account';
-import Name from './Name';
-import Password from './Password';
-import VerifyAccount from './VerifyAccount';
-import Photo from './Photo';
-import useStyles from "./styles";
+const mapStateToProps = (state) => ({
+  user: state.user.account,
+  fields: state.user.fields,
+  loadign: state.user.loadign,
+  errors: state.user.errors,
+  redirect: state.user.redirect,
+  validationSchema: state.user.validationSchema,
+});
+
+const mapDispatchToProps = (dispatch) => ({});
+
+const Container = connect(
+  mapStateToProps,
+  mapDispatchToProps
+)(SignUp);
 
 export default {
   title: "Sign Up",
   path: "signup",
   Icon: HomeIcon,
-  Component: () => {
-    const classes = useStyles();
-    
-    const steps = [Agreements, Name, Account, Password, VerifyAccount, Photo].map((step)=>{
-      return {
-        title: step['title'],
-        description: step['description'],
-        Component: step['Component']
-      }
-    });
-
-    const [valid, setValid] = React.useState(false);
-
-    const [activeStep, setActiveStep] = React.useState(0);
-
-    const handleBack = () => {
-      setActiveStep(prevActiveStep => prevActiveStep - 1);
-    };
-
-    const handleNext = () => {
-      setActiveStep(prevActiveStep => {
-        let nextActiveStep = prevActiveStep;
-        console.log({ nextActiveStep, total: steps.length })
-        if (steps.length > prevActiveStep + 1){
-          nextActiveStep = prevActiveStep + 1;
-        }
-        return nextActiveStep;
-      });
-    };
-
-    const handleValid = (isVAlid) => {
-      setValid(valid => isVAlid);
-    };
-
-    const Component = steps[activeStep]['Component'];
-    return (
-      <Grid
-        container
-        direction="column"
-        justify="center"
-        alignItems="center"
-        spacing={0}
-        className={classes.root}
-      >
-        <Grid item container justify="center" xs={12} md={4} lg={4} xl={3}>
-          <Paper className={classes.paper} elevation={3}>
-            {activeStep === 0 && (
-              <L to="/">
-                <IconButton edge="start" size="small">
-                  <ArrowBack className={classes.backArrow} />
-                </IconButton>
-              </L>
-            )}
-            {activeStep !== 0 && (
-              <Stepper
-                handleBack={handleBack}
-                activeStep={activeStep}
-                steps={steps}
-                classes={{ backArrow: classes.backArrow }}
-              />
-            )}
-            <Typography
-              className={classes.title}
-              align="left"
-              variant="h3"
-              gutterBottom
-            >
-              {steps[activeStep]["title"]}
-            </Typography>
-            <Typography
-              className={classes.description}
-              variant="h6"
-              align="left"
-              gutterBottom
-            >
-              {steps[activeStep]["description"]}
-            </Typography>
-            <Component
-              classes={classes}
-              valid={valid}
-              handleNext={handleNext}
-              handleValid={handleValid}
-            />
-          </Paper>
-        </Grid>
-      </Grid>
-    );
-  },
+  Component: Container,
 };
+
+

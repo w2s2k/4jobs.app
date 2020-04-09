@@ -6,30 +6,36 @@ export default {
   title: "What’s your name?",
   description:
     "Enter the name that appears on your driver’s licence, ID card, or passport.",
-  Component: ({ valid, handleValid, handleNext, classes }) => {
+  Component: ({ values, fields, validationSchema, handleBlur, handleChange, valid, handleValid, handleNext, classes }) => {
+    console.log("What’s your name?", { values, validationSchema, valid, handleValid, handleNext, classes, handleBlur, handleChange })
     return (
       <Fragment>
         <div className={classes.content}>
           <TextField
             className={classes.field}
             fullWidth
-            id="standard-basic"
-            label="First name"
-            placeholder="Enter your first name"
+            name={'firstName'}
+            value={values.firstName}
+            label={fields.firstName.label}
+            placeholder={fields.firstName.placeholder}
+            onBlur={handleBlur}
+            onChange={handleChange}
           />
           <TextField
             className={classes.field}
             fullWidth
-            id="standard-basic"
-            label="Middle name"
-            placeholder="Enter your middle name"
+            name={'middleName'}
+            value={values.middleName}
+            label={fields.middleName.label}
+            placeholder={fields.middleName.placeholder}
           />
           <TextField
             className={classes.field}
             fullWidth
-            id="standard-basic"
-            label="Last name"
-            placeholder="Enter your last name"
+            name={'lastName'}
+            value={values.lastName}
+            label={fields.lastName.label}
+            placeholder={fields.lastName.placeholder}
           />
         </div>
         <div className={classes.actions}>

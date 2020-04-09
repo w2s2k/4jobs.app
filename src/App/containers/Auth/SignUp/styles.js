@@ -18,6 +18,7 @@ export default makeStyles((theme) => ({
     }
   },
   content: {
+    paddingTop: theme.spacing(2),
     paddingBottom: theme.spacing(5),
       '& .MuiTextField-root': {
         margin: theme.spacing(1),
@@ -110,15 +111,12 @@ export default makeStyles((theme) => ({
   itemIcon: {
     minWidth: 25,
   },
-  photo: {
-    width: theme.spacing(10),
-    height: theme.spacing(10),
-  },
   avatar: {
     marginTop: theme.spacing(5),
     marginBottom: theme.spacing(5),
     alignItems: "center",
     justifyContent: "center",
     display: "flex",
+    fontSize: theme.spacing(10)
   },
 }));;
