@@ -17,6 +17,7 @@ const useStyles = makeStyles((theme) => ({
   },
   description: {
     color: "#FAFAFA",
+    marginBottom: theme.spacing(5),
   },
   logo: {
     height: theme.spacing(6),
@@ -24,21 +25,26 @@ const useStyles = makeStyles((theme) => ({
     marginBottom: theme.spacing(7),
   },
   paper: {
-    padding: theme.spacing(4),
+    position: "relative",
     textAlign: "center",
     background: "black",
+    padding: theme.spacing(4),
+    minHeight: theme.spacing(60),
     [theme.breakpoints.down("sm")]: {
       borderRadius: 0,
     },
+    overflowx: "hidden",
   },
   actions: {
+    position: "absolute",
+    padding: theme.spacing(4),
+    backgroundColor: "black",
     [theme.breakpoints.down("sm")]: {
-      position: "absolute",
-      padding: theme.spacing(4),
-      bottom: 0,
-      left: 0,
-      right: 0,
+      position: "fixed",
     },
+    bottom: 0,
+    left: 0,
+    right: 0,
   },
   signInpButton: {
     marginTop: theme.spacing(2),

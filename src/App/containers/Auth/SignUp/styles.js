@@ -4,7 +4,7 @@ import {
 
 export default makeStyles((theme) => ({
   root: {
-    overflowx: 'hidden'
+    overflowx: "hidden",
   },
   paper: {
     position: "relative",
@@ -13,78 +13,77 @@ export default makeStyles((theme) => ({
     [theme.breakpoints.down("sm")]: {
       borderRadius: 0,
     },
-    overflowx: 'hidden'
+    overflowx: "hidden",
   },
   content: {
     paddingBottom: theme.spacing(10),
   },
   actions: {
-      position: "absolute",
-      padding: theme.spacing(4),
-      backgroundColor:"white",
-      [theme.breakpoints.down("sm")]: {
-        position: "fixed",
-      },
-      bottom: 0,
-      left: 0,
-      right: 0,
+    position: "absolute",
+    padding: theme.spacing(4),
+    backgroundColor: "white",
+    [theme.breakpoints.down("sm")]: {
+      position: "fixed",
+    },
+    bottom: 0,
+    left: 0,
+    right: 0,
   },
-  social: {
-  },
+  social: {},
   description: {
-    fontStyle: 'normal',
-    fontWeight: 'normal',
-    lineHeight: '150%',
-    fontSize: '20px',
-    color: '#919095',
+    fontStyle: "normal",
+    fontWeight: "normal",
+    lineHeight: "150%",
+    fontSize: "20px",
+    color: "#919095",
     marginBottom: theme.spacing(3),
   },
-   description2: {
-     fontStyle: 'normal',
-     fontWeight: 'normal',
-     lineHeight: '150%',
-     fontSize: '18px',
-     color: '#919095',
-     marginTop: theme.spacing(2),
-     marginBottom: theme.spacing(2),
-   },
+  description2: {
+    fontStyle: "normal",
+    fontWeight: "normal",
+    lineHeight: "150%",
+    fontSize: "18px",
+    color: "#919095",
+    marginTop: theme.spacing(2),
+    marginBottom: theme.spacing(2),
+  },
   title: {
     marginTop: theme.spacing(2),
-    fontStyle: 'normal',
-    fontWeight: 'bold',
-    lineHeight: '47px',
-    fontSize: '40px'
+    fontStyle: "normal",
+    fontWeight: "bold",
+    lineHeight: "47px",
+    fontSize: "40px",
   },
   label: {
-    fontStyle: 'normal',
-    fontWeight: 'normal',
-    lineHeight: '150%',
-    fontSize: '16px',
+    fontStyle: "normal",
+    fontWeight: "normal",
+    lineHeight: "150%",
+    fontSize: "16px",
   },
   links: {
     marginBottom: theme.spacing(3),
   },
   field: {
-    width: '100%',
+    width: "100%",
   },
   gmail: {
     marginLeft: theme.spacing(1),
   },
   instructions: {
-      flexGrow: 1
-    },
+    flexGrow: 1,
+  },
   itemIcon: {
-    minWidth: 25
+    minWidth: 25,
   },
   photo: {
-      width: theme.spacing(10),
-      height: theme.spacing(10),
-    },
+    width: theme.spacing(10),
+    height: theme.spacing(10),
+  },
   avatar: {
     marginTop: theme.spacing(5),
     marginBottom: theme.spacing(5),
-    alignItems: 'center',
-    justifyContent: 'center',
-    display: 'flex',
-  }
+    alignItems: "center",
+    justifyContent: "center",
+    display: "flex",
+  },
 }));;
