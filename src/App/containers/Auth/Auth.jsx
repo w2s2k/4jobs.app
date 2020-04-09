@@ -23,8 +23,15 @@ const useStyles = makeStyles((theme) => ({
     marginTop: theme.spacing(6),
     marginBottom: theme.spacing(7),
   },
+  paper: {
+    padding: theme.spacing(6),
+    textAlign: "center",
+    background: "black",
+    [theme.breakpoints.down("sm")]: {
+      borderRadius: 0,
+    },
+  },
   actions: {
-    marginTop: theme.spacing(9),
     [theme.breakpoints.down("sm")]: {
       position: "absolute",
       padding: theme.spacing(6),
@@ -35,14 +42,6 @@ const useStyles = makeStyles((theme) => ({
   },
   signInpButton: {
     marginTop: theme.spacing(2),
-  },
-  paper: {
-    padding: theme.spacing(6),
-    textAlign: "center",
-    background: "black",
-    [theme.breakpoints.down("sm")]: {
-      borderRadius: 0,
-    },
   },
 }));
 
@@ -58,7 +57,7 @@ export default function SimplePaper() {
         spacing={0}
         className={classes.root}
       >
-        <Grid item container justify="center" xs={12} md={3} lg={3} xl={3}>
+        <Grid item container justify="center" xs={12} md={4} lg={4} xl={3}>
           <Paper className={classes.paper} elevation={3}>
             <img alt="logo" src={logo} className={classes.logo} />
             <Typography
