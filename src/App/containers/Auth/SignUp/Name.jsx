@@ -32,6 +32,18 @@ export default {
             placeholder="Enter your last name"
           />
         </div>
+        <div className={classes.actions}>
+          <Button
+            size="large"
+            fullWidth
+            variant="contained"
+            color="primary"
+            onClick={handleNext}
+            disabled={!valid}
+          >
+            Next
+          </Button>
+        </div>
       </Fragment>
     );
   },
