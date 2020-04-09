@@ -7,6 +7,7 @@ export default makeStyles((theme) => ({
     overflowx: 'hidden'
   },
   paper: {
+    position: "relative",
     padding: theme.spacing(4),
     minHeight: theme.spacing(60),
     [theme.breakpoints.down("sm")]: {
@@ -18,9 +19,12 @@ export default makeStyles((theme) => ({
     paddingBottom: theme.spacing(10),
   },
   actions: {
-      position: "fixed",
+      position: "absolute",
       padding: theme.spacing(4),
       backgroundColor:"white",
+      [theme.breakpoints.down("sm")]: {
+        position: "fixed",
+      },
       bottom: 0,
       left: 0,
       right: 0,

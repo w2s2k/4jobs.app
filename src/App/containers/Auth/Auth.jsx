@@ -24,7 +24,7 @@ const useStyles = makeStyles((theme) => ({
     marginBottom: theme.spacing(7),
   },
   paper: {
-    padding: theme.spacing(6),
+    padding: theme.spacing(4),
     textAlign: "center",
     background: "black",
     [theme.breakpoints.down("sm")]: {
@@ -34,7 +34,7 @@ const useStyles = makeStyles((theme) => ({
   actions: {
     [theme.breakpoints.down("sm")]: {
       position: "absolute",
-      padding: theme.spacing(6),
+      padding: theme.spacing(4),
       bottom: 0,
       left: 0,
       right: 0,
