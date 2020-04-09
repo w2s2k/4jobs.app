@@ -11,7 +11,7 @@ import Button from '@material-ui/core/Button';
 
 export default {
   title: "Agreements",
-  description: "Before creating your account, you must read and agree to our:",
+  description: "Before creating your account, you must agree to our:",
   Component: ({ valid, handleValid, handleNext, classes }) => {
     const handleChange = (event) => {
       handleValid(event.target.checked);
@@ -19,7 +19,7 @@ export default {
 
     return (
       <Fragment>
-        <List dense className={classes.links}>
+        <List className={classes.links}>
           <ListItem disableGutters>
             <Link>Terms of Use</Link>
           </ListItem>
@@ -32,18 +32,23 @@ export default {
         </List>
         <FormGroup>
           <FormControlLabel
+            labelPlacement="end"
             control={
-              <Checkbox color="primary" name="agree" onChange={handleChange} />
+              <Checkbox
+                color="primary"
+                name="agree"
+                onChange={handleChange}
+              />
             }
             label={
               <Typography
-                className={classes.label}
+                className={classes.agree}
                 variant="subtitle2"
                 align="left"
                 gutterBottom
               >
-                "I agree to 4Jobs’s Terms of Use, Privacy Policy, and Acceptable
-                Use Policy."
+                I agree to 4Jobs’s Terms of Use, Privacy Policy, and
+                Acceptable Use Policy."
               </Typography>
             }
           />
