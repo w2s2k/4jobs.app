@@ -1,26 +1,30 @@
-import React from "react";
+import React, { Component } from "react";
 import HomeIcon from "@material-ui/icons/Home";
 import SearchIcon from "@material-ui/icons/Search";
 import Auth from "./Auth";
-
-import { makeStyles } from "@material-ui/core/styles";
+import { connect } from "react-redux";
 import SignUp from "./SignUp";
 
-const useStyles = makeStyles({
-  title: {},
-  subtitle: {},
-  logo: {},
-  workersImg: {
-    width: "100vh",
-    position: "absolute",
-    bottom: 0,
-  },
-  centerContent: {
-    flexDirection: "column",
-    justifyContent: "center",
-    display: "flex",
-  },
+class Content extends Component {
+
+  componentDidMount = () => {
+  };
+
+  render(){
+    console.log({ user: this.props.user });
+    return <Auth />;
+  };
+}
+
+const mapStateToProps = (state) => ({
+  user: state.user.account,
+  errors: state.user.errors,
+  redirect: state.user.redirect,
 });
+
+const mapDispatchToProps = (dispatch) => ({
+});
+
 
 export default {
   title: "Auth",
@@ -28,14 +32,10 @@ export default {
   exact: true,
   subPath: [SignUp],
   Icon: HomeIcon,
-  Component: () => {
-    const classes = useStyles();
-    return (
-      <div className={classes.centerContent}>
-        <Auth />
-      </div>
-    );
-  },
+  Component: connect(
+    mapStateToProps,
+    mapDispatchToProps
+  )(Content),
   isNav: false,
   showAction: false,
   actions: [
@@ -45,4 +45,4 @@ export default {
       handler: (history) => history.push("/discover"),
     },
   ],
-};;
+};
