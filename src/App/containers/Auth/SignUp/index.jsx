@@ -9,22 +9,39 @@ import Name from "./Name";
 import Password from "./Password";
 import VerifyAccount from "./VerifyAccount";
 import Photo from "./Photo";
+import * as yup from 'yup';
 
-const steps = [
-  Agreements,
-  Name,
-  Account,
-  Password,
-  VerifyAccount,
-  Photo,
-].map((step) => {
-  return {
-    title: step["title"],
-    description: step["description"],
-    fields: step["fields"],
-    Component: step["Component"],
-  };
-});
+
+const  getSteps =(fields)=>{
+  return [
+    Agreements,
+    Name,
+    Account,
+    Password,
+    VerifyAccount,
+    Photo,
+  ].map((step) => {
+    return {
+      title: step["title"],
+      description: step["description"],
+      fields: step["fields"] ? step["fields"]
+        .reduce((obj, key) => {
+          obj[key] = {
+            label: fields[key]['label'],
+            placeholder: fields[key]['placeholder'],
+          };
+          return obj;
+        }, {}) : null,
+      Component: step["Component"],
+      validationSchema: step["fields"] ? yup.object().shape(
+        step["fields"]
+          .reduce((obj, key) => {
+            obj[key] = fields[key]['yup'].label(fields[key]['label']);
+            return obj;
+          }, {})) : null
+    };
+  });
+}
 
 const mapStateToProps = (state) => ({
   account: state.user.account,
@@ -32,8 +49,7 @@ const mapStateToProps = (state) => ({
   loadign: state.user.loadign,
   errors: state.user.errors,
   redirect: state.user.redirect,
-  validationSchema: state.user.validationSchema,
-  steps
+  steps: getSteps(state.user.fields)
 });
 
 const mapDispatchToProps = (dispatch) => ({});
