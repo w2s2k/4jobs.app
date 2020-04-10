@@ -74,13 +74,7 @@ export default {
         loading: false,
         errors: {},
         redirect: false,
-        fields,
-        validationSchema: yup.object().shape(
-            Object.keys(fields)
-            .reduce((obj, key) => {
-                obj[key] = fields[key]['yup'].label(fields[key]['label']);
-                return obj;
-            }, {}))
+        fields
     },
     reducers: {
 
