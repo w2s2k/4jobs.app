@@ -18,7 +18,7 @@ export default makeStyles((theme) => ({
     }
   },
   content: {
-    paddingTop: theme.spacing(2),
+    paddingTop: theme.spacing(1),
     paddingBottom: theme.spacing(5),
       '& .MuiTextField-root': {
         margin: theme.spacing(1),
