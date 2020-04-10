@@ -54,7 +54,6 @@ const fields = {
             /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/,
             "Must Contain 8 Characters, One Uppercase, One Lowercase, One Number and one special case Character"
         )
-        .label("Password")
     },
     photo: {
         label: "Photo",
