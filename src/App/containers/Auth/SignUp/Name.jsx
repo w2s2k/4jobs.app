@@ -11,10 +11,10 @@ export default {
   ],
   description:
     "Enter the name that appears on your driver’s licence, ID card, or passport.",
-  Component: ({ values, errors, touched, fields, handleBlur, handleChange, isValid, initialErrors, dirty,  initialTouched, handleNext, classes }) => {
-    console.log("What’s your name?", { values, errors, touched, fields, handleBlur, handleChange, isValid, dirty, initialErrors, initialTouched, handleNext, classes })
+  Component: ({ values, errors, touched, fields, handleBlur, handleChange, isValid, dirty, handleNext, classes }) => {
+    
     const { firstName, middleName, lastName} = values;
-
+    console.log({ firstName, middleName, lastName});
     return (
       <Fragment>
         <div className={classes.content}>

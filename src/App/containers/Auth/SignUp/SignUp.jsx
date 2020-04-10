@@ -7,10 +7,8 @@ import { Link as L } from "react-router-dom";
 import { Layouts } from "../../../components";
 import { Formik } from "formik";
 import { Stepper } from "../../../components";
-import * as yup from 'yup';
-
 export default ({ account, steps, fields })=> {
-  console.log("Signup", { account, steps, fields })
+
     const classes = useStyles();
     
 
@@ -59,16 +57,16 @@ export default ({ account, steps, fields })=> {
       >
         <Formik
           initialValues={account}
-          enableReinitialize={false}
           validationSchema={step.validationSchema}
         >
           {({ touched, errors, values, handleChange, isValid, dirty, handleBlur, handleSubmit }) => {
+            console.log(step.title,{touched, errors, values, isValid, dirty})
             return(
               <FormComponent
                 values={values}
                 touched={touched}
                 errors={errors}
-                fields={fields}
+                fields={step.fields}
                 classes={classes}
                 isValid={isValid}
                 dirty={dirty}

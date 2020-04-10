@@ -13,6 +13,7 @@ export default {
   description: "Authentication via mobile phone number or via email address",
   Component: ({ values, errors, touched, fields, handleBlur, handleChange, isValid, initialErrors, dirty, initialTouched, handleNext, classes }) => {
     const { userName } = values;
+    
     return (
       <Fragment>
         <TextField
@@ -34,7 +35,7 @@ export default {
             variant="contained"
             color="primary"
             onClick={handleNext}
-            disabled={!(isValid && dirty)}
+            disabled={!(touched.userName && isValid)}
           >
             Next
           </Button>

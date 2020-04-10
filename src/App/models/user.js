@@ -29,7 +29,6 @@ const fields = {
         placeholder: "Enter your middle name",
         yup: yup
             .string()
-            .required()
     },
     lastName: {
         label: "Last Name",
@@ -60,8 +59,8 @@ const fields = {
         .string()
         .required()
         .matches(
-            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/,
-            "Must Contain 8 Characters, One Uppercase, One Lowercase, One Number and one special case Character"
+            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d@$!%*?&]{8,}$/,
+            "Must Contain 8 Characters, One Uppercase, One Lowercase, and One Number"
         )
     },
     photo: {

@@ -24,21 +24,24 @@ const  getSteps =(fields)=>{
     return {
       title: step["title"],
       description: step["description"],
-      fields: step["fields"] ? step["fields"]
-        .reduce((obj, key) => {
-          obj[key] = {
-            label: fields[key]['label'],
-            placeholder: fields[key]['placeholder'],
-          };
-          return obj;
-        }, {}) : null,
       Component: step["Component"],
-      validationSchema: step["fields"] ? yup.object().shape(
-        step["fields"]
-          .reduce((obj, key) => {
-            obj[key] = fields[key]['yup'].label(fields[key]['label']);
+      fields: step["fields"]
+        ? step["fields"].reduce((obj, key) => {
+            obj[key] = {
+              label: fields[key]["label"],
+              placeholder: fields[key]["placeholder"],
+            };
             return obj;
-          }, {})) : null
+          }, {})
+        : null,
+      validationSchema: step["fields"]
+        ? yup.object().shape(
+            step["fields"].reduce((obj, key) => {
+              obj[key] = fields[key]["yup"].label(fields[key]["label"]);
+              return obj;
+            }, {})
+          )
+        : null,
     };
   });
 }
