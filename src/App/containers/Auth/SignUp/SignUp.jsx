@@ -7,12 +7,12 @@ import { Link as L } from "react-router-dom";
 import { Layouts } from "../../../components";
 import { Formik } from "formik";
 import { Stepper } from "../../../components";
+import * as yup from 'yup';
 
-export default ({ account, steps, fields, validationSchema })=> {
-  
+export default ({ account, steps, fields })=> {
+  console.log("Signup", { account, steps, fields })
     const classes = useStyles();
     
-    const [valid, setValid] = React.useState(false);
 
     const [activeStep, setActiveStep] = React.useState(0);
 
@@ -31,13 +31,8 @@ export default ({ account, steps, fields, validationSchema })=> {
       });
     };
 
-    const handleValid = (isVAlid) => {
-      setValid((valid) => isVAlid);
-    };
-    
     const step = steps[activeStep];
     const FormComponent = step["Component"];
-    const FormFields = step["fields"];
     
     return (
       <Layouts.CenterPaper
@@ -64,25 +59,26 @@ export default ({ account, steps, fields, validationSchema })=> {
       >
         <Formik
           initialValues={account}
-          enableReinitialize
-          validationSchema={validationSchema}
+          enableReinitialize={false}
+          validationSchema={step.validationSchema}
         >
-          {({ touched, errors, values, handleChange, handleBlur, handleSubmit }) => (
-            <FormComponent
-              values={values}
-              touched={touched}
-              errors={errors}
-              fields={fields}
-              classes={classes}
-              valid={valid}
-              handleNext={handleNext}
-              handleValid={handleValid}
-              handleChange={handleChange}
-              handleBlur={handleBlur}
-              handleSubmit={handleSubmit}
-              validationSchema={validationSchema}
-            />
-          )}
+          {({ touched, errors, values, handleChange, isValid, dirty, handleBlur, handleSubmit }) => {
+            return(
+              <FormComponent
+                values={values}
+                touched={touched}
+                errors={errors}
+                fields={fields}
+                classes={classes}
+                isValid={isValid}
+                dirty={dirty}
+                handleNext={handleNext}
+                handleChange={handleChange}
+                handleBlur={handleBlur}
+                handleSubmit={handleSubmit}
+              />
+            );
+          }}
         </Formik>
       </Layouts.CenterPaper>
     );
