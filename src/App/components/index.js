@@ -11,6 +11,8 @@ import SearchHit from "./SearchHit";
 import Stepper from "./Stepper";
 import PasswordField from "./Password";
 
+import Layouts from "./Layouts";
+
 export {
     AppShell,
     BGImage,
@@ -23,5 +25,6 @@ export {
     SearchBox,
     SearchHit,
     Stepper,
-    PasswordField
+    PasswordField,
+    Layouts
 };
