@@ -12,9 +12,13 @@ import Button from '@material-ui/core/Button';
 export default {
   title: "Agreements",
   description: "Before creating your account, you must agree to our:",
-  Component: ({ valid, handleValid, handleNext, classes }) => {
+  Component: ({  handleNext, classes }) => {
+
+    console.log("Agreements",{handleNext, classes })
+    const [valid, setValid] = React.useState(false);
+
     const handleChange = (event) => {
-      handleValid(event.target.checked);
+      setValid(event.target.checked);
     };
 
     return (
@@ -37,6 +41,7 @@ export default {
               <Checkbox
                 color="primary"
                 name="agree"
+                checked={valid}
                 onChange={handleChange}
               />
             }
