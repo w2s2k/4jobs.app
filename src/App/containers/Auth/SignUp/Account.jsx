@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Fragment } from "react";
 import Typography from "@material-ui/core/Typography";
 import TextField from '@material-ui/core/TextField';
 import Button from '@material-ui/core/Button';
@@ -8,23 +8,25 @@ import Gmail from '../../../assets/img/gmail.svg';
 
 
 export default {
+  fields: ['userName'],
   title: "How you want to register?",
   description: "Authentication via mobile phone number or via email address",
-  Component: ({ values, fields, validationSchema, handleBlur, handleChange, valid, handleValid, handleNext, classes }) => {
+  Component: ({ values, errors, touched, fields, handleBlur, handleChange, isValid, initialErrors, dirty, initialTouched, handleNext, classes }) => {
+    const { userName } = values;
     return (
-      <form>
-        <div className={classes.content}>
-          <TextField
-            className={classes.field}
-            fullWidth
-            name={'userName'}
-            value={values.userName}
-            label={fields.userName.label}
-            placeholder={fields.userName.placeholder}
-            onBlur={handleBlur}
-            onChange={handleChange}
-          />
-        </div>
+      <Fragment>
+        <TextField
+          className={classes.field}
+          fullWidth
+          name={'userName'}
+          value={userName}
+          label={fields.userName.label}
+          placeholder={fields.userName.placeholder}
+          onBlur={handleBlur}
+          onChange={handleChange}
+          error={errors.userName && touched.userName ? true : false}
+          helperText={errors.userName && touched.userName ? errors.userName : ""}
+        />
         <div className={classes.actions}>
           <Button
             size="large"
@@ -32,7 +34,7 @@ export default {
             variant="contained"
             color="primary"
             onClick={handleNext}
-            disabled={!valid}
+            disabled={!(isValid && dirty)}
           >
             Next
           </Button>
@@ -69,7 +71,7 @@ export default {
             </div>
           </div>
         </div>
-      </form>
+      </Fragment>
     );
   },
 };
