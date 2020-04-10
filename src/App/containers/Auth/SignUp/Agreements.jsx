@@ -14,7 +14,6 @@ export default {
   description: "Before creating your account, you must agree to our:",
   Component: ({  handleNext, classes }) => {
 
-    console.log("Agreements",{handleNext, classes })
     const [valid, setValid] = React.useState(false);
 
     const handleChange = (event) => {
