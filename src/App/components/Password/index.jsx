@@ -7,7 +7,7 @@ import Visibility from "@material-ui/icons/Visibility";
 import VisibilityOff from "@material-ui/icons/VisibilityOff";
 
 
-export default function PasswordAdornments({ name, value, label, validationSchema, handleBlur, handleChange, valid, handleValid, handleNext, classes }) {
+export default function PasswordAdornments({ name, value, label, error, onBlur, onChange }) {
     
     const [showPassword, setShowPassword] = React.useState(false);
 
@@ -20,28 +20,30 @@ export default function PasswordAdornments({ name, value, label, validationSchem
     };
 
     return (
-        <Fragment>
-            <InputLabel htmlFor="standard-adornment-password">
-                {label}
-            </InputLabel>
-            <Input
-                fullWidth
-                type={showPassword ? "text" : "password"}
-                value={value}
-                name={name}
-                onChange={handleChange}
-                endAdornment={
-                    <InputAdornment position="end">
-                        <IconButton
-                            aria-label="toggle password visibility"
-                            onClick={handleClickShowPassword}
-                            onMouseDown={handleMouseDownPassword}
-                        >
-                            {showPassword ? <Visibility /> : <VisibilityOff />}
-                        </IconButton>
-                    </InputAdornment>
-                }
-            />
-        </Fragment>
+      <Fragment>
+        <InputLabel htmlFor="standard-adornment-password">
+          {label}
+        </InputLabel>
+        <Input
+          fullWidth
+          type={showPassword ? "text" : "password"}
+          value={value}
+          name={name}
+          error={error}
+          onBlur={onBlur}
+          onChange={onChange}
+          endAdornment={
+            <InputAdornment position="end">
+              <IconButton
+                aria-label="toggle password visibility"
+                onClick={handleClickShowPassword}
+                onMouseDown={handleMouseDownPassword}
+              >
+                {showPassword ? <Visibility /> : <VisibilityOff />}
+              </IconButton>
+            </InputAdornment>
+          }
+        />
+      </Fragment>
     );
 }
