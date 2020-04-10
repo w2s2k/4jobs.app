@@ -5,8 +5,7 @@ import Paper from "@material-ui/core/Paper";
 import Typography from "@material-ui/core/Typography";
 import Grid from "@material-ui/core/Grid";
 
-export default ({ title, description, header, children, footer}) => {
-    console.log({ title, description, header, children, footer })
+export default ({ title, description, header, children}) => {
     const classes = useStyles();
     return (
         <Grid
