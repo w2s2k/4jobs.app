@@ -10,7 +10,7 @@ const fields = {
                 'email-phone',
                 "Please enter a valid email or phone number",
                 (value) =>{
-                    const emailRegx = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
+                    const emailRegx = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/;
                     const phoneRegex = /^(?:(?:\+?1\s*(?:[.-]\s*)?)?(?:\(\s*([2-9]1[02-9]|[2-9][02-8]1|[2-9][02-8][02-9])\s*\)|([2-9]1[02-9]|[2-9][02-8]1|[2-9][02-8][02-9]))\s*(?:[.-]\s*)?)?([2-9]1[02-9]|[2-9][02-9]1|[2-9][02-9]{2})\s*(?:[.-]\s*)?([0-9]{4})(?:\s*(?:#|x\.?|ext\.?|extension)\s*(\d+))?$/;
                     return emailRegx.test(value) || phoneRegex.test(value)
                 }
@@ -42,15 +42,27 @@ const fields = {
         placeholder: "Enter your email address",
         yup: yup
             .string()
-            .required()
             .email()
+            .matches(
+                /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/,
+                "Please enter a valid email adress"
+            )
+            .when('phoneNumber', (phoneNumber, schema)=>{
+                return phoneNumber ? schema : schema.required();
+            })
     },
-    phone: {
+    phoneNumber: {
         label: "Phone Number",
         placeholder: "Enter your phone number",
         yup: yup
             .string()
-            .required()
+            .matches(
+                /^(?:(?:\+?1\s*(?:[.-]\s*)?)?(?:\(\s*([2-9]1[02-9]|[2-9][02-8]1|[2-9][02-8][02-9])\s*\)|([2-9]1[02-9]|[2-9][02-8]1|[2-9][02-8][02-9]))\s*(?:[.-]\s*)?)?([2-9]1[02-9]|[2-9][02-9]1|[2-9][02-9]{2})\s*(?:[.-]\s*)?([0-9]{4})(?:\s*(?:#|x\.?|ext\.?|extension)\s*(\d+))?$/,
+                "Please enter a valid phone number"
+            )
+            .when('email', (email, schema) => {
+                return email ? schema : schema.required();
+            })
     },
     password: {
         label: "Password",
@@ -85,9 +97,16 @@ export default {
         fields
     },
     reducers: {
-
+        pendding: (state) => {
+            return {
+                ...state,
+                loading: true
+            };
+        }
     },
-    effects:{
-
-    },
+    effects: (dispatch) => ({
+        register(user) {
+            
+        }
+    }),
 }
