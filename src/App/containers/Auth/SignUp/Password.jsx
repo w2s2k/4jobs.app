@@ -83,7 +83,7 @@ export default {
             onClick={handleNext}
             disabled={!(touched.password && isValid)}
           >
-            Next
+            Create Account
           </Button>
         </div>
       </Fragment>
