@@ -6,9 +6,6 @@ import 'firebase/functions';
 class Firebase {
   constructor() {
    
-    if (!process.env.REACT_APP_FIREBASE){
-      throw new Error('Missing Firebase Config from enviroment');
-    }
      const config = {
        apiKey: "AIzaSyDKW5P_bgfzEJHDCGvAz0EDxbG0oYkHtWM",
        authDomain: "stage-01-4jobs.firebaseapp.com",
