@@ -1,21 +1,30 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./App.css";
 import CONTAINERS from "./containers";
 import { AppShell } from "./components";
 import theme from "./theme";
 
-import { Provider } from "react-redux";
-
-import store from "./store";
-
 import logo from "./assets/img/logo.svg";
-
-function App() {
+import { connect } from 'react-redux';
+function App({ user,onAuthStateChanged}) {
   return (
-    <Provider store={store}>
-      <AppShell containers={CONTAINERS} theme={theme} logo={logo} />
-    </Provider>
+    <AppShell containers={CONTAINERS} theme={theme} logo={logo} user={user} />
   );
 }
 
-export default App;
+
+const mapStateToProps = state => ({
+  user: state.user.user,
+});
+
+
+const mapDispatchToProps = dispatch => ({
+  onAuthStateChanged: dispatch.user.onAuthStateChanged
+});
+
+const Container = connect(
+  mapStateToProps,
+  mapDispatchToProps
+)(App);
+
+export default Container;
