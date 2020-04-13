@@ -36,7 +36,6 @@ export default makeStyles((theme) => ({
                 fontSize: '1.3rem'
             },
         },
-        display: 'flex',
         flexWrap: 'wrap',
     },
     social: {},
