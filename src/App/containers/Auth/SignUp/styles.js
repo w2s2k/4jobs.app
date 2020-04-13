@@ -8,7 +8,6 @@ export default makeStyles((theme) => ({
   paper: {
     position: "relative",
     padding: theme.spacing(4),
-    paddingTop: theme.spacing(2),
     minHeight: theme.spacing(60),
     maxWidth: "555px",
     [theme.breakpoints.down("sm")]: {

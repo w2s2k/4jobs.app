@@ -33,7 +33,6 @@ const useStyles = makeStyles((theme) => ({
     textAlign: "center",
     background: "black",
     padding: theme.spacing(4),
-    paddingTop: theme.spacing(2),
     minHeight: theme.spacing(60),
     maxWidth: "555px",
     [theme.breakpoints.down("sm")]: {
