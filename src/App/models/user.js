@@ -1,4 +1,5 @@
 import * as yup from 'yup';
+import { firebase } from '../Firebase'
 
 const fields = {
     userName: {
@@ -11,11 +12,11 @@ const fields = {
                 "Please enter a valid email or phone number",
                 (value) =>{
                     const emailRegx = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/;
-                    const phoneRegex = /^(?:(?:\+?1\s*(?:[.-]\s*)?)?(?:\(\s*([2-9]1[02-9]|[2-9][02-8]1|[2-9][02-8][02-9])\s*\)|([2-9]1[02-9]|[2-9][02-8]1|[2-9][02-8][02-9]))\s*(?:[.-]\s*)?)?([2-9]1[02-9]|[2-9][02-9]1|[2-9][02-9]{2})\s*(?:[.-]\s*)?([0-9]{4})(?:\s*(?:#|x\.?|ext\.?|extension)\s*(\d+))?$/;
+                    const phoneRegex = /^\+(238)?[1-9]\d{9}$/;
                     return emailRegx.test(value) || phoneRegex.test(value)
                 }
             )
-            .required()
+            .required("You must send a valid email address or phone number")
     },
     firstName:{
         label: "First Name",
@@ -36,33 +37,6 @@ const fields = {
         yup: yup
             .string()
             .required()
-    },
-    email: {
-        label: "Email",
-        placeholder: "Enter your email address",
-        yup: yup
-            .string()
-            .email()
-            .matches(
-                /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/,
-                "Please enter a valid email adress"
-            )
-            .when('phoneNumber', (phoneNumber, schema)=>{
-                return phoneNumber ? schema : schema.required();
-            })
-    },
-    phoneNumber: {
-        label: "Phone Number",
-        placeholder: "Enter your phone number",
-        yup: yup
-            .string()
-            .matches(
-                /^(?:(?:\+?1\s*(?:[.-]\s*)?)?(?:\(\s*([2-9]1[02-9]|[2-9][02-8]1|[2-9][02-8][02-9])\s*\)|([2-9]1[02-9]|[2-9][02-8]1|[2-9][02-8][02-9]))\s*(?:[.-]\s*)?)?([2-9]1[02-9]|[2-9][02-9]1|[2-9][02-9]{2})\s*(?:[.-]\s*)?([0-9]{4})(?:\s*(?:#|x\.?|ext\.?|extension)\s*(\d+))?$/,
-                "Please enter a valid phone number"
-            )
-            .when('email', (email, schema) => {
-                return email ? schema : schema.required();
-            })
     },
     password: {
         label: "Password",
@@ -85,7 +59,6 @@ const fields = {
 
 export default {
     state: {
-        accounts: [],
         account: Object.keys(fields)
             .reduce((obj,key) => {
                 obj[key] = '';
@@ -102,11 +75,43 @@ export default {
                 ...state,
                 loading: true
             };
-        }
+        },
+        registerFulfilled: (state, payload) => {
+            console.log({
+                registerFulfilled: payload
+            })
+            return {
+                ...state,
+                account: payload,
+                errors: {},
+                loading: false,
+                redirect: true
+            };
+        },
+        registerRejected: (state, payload) => {
+            // convert feathers error formatting to match client-side error formatting
+            return {
+                ...state,
+                errors: payload,
+                loading: false
+            };
+        },
     },
-    effects: (dispatch) => ({
-        register(user) {
-            
+    effects:  (dispatch) => ({
+        async register(data) {
+            dispatch.user.pendding();
+            return await firebase.registerUser(data)
+             .then(res => {
+                 console.log({res})
+                 dispatch.user.registerFulfilled(res.data);
+            })
+            .catch(err => {
+                console.log({err: err.details})
+               dispatch.user.registerRejected(err.details);
+               return {
+                   ...err.details
+               }
+            });
         }
     }),
 }
