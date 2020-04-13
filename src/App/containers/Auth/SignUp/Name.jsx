@@ -21,38 +21,46 @@ export default {
           <TextField
             className={classes.field}
             fullWidth
-            name={'firstName'}
+            name={"firstName"}
             value={firstName}
             label={fields.firstName.label}
             placeholder={fields.firstName.placeholder}
             onBlur={handleBlur}
             onChange={handleChange}
             error={errors.firstName && touched.firstName ? true : false}
-            helperText={errors.firstName && touched.firstName ? errors.firstName : ""}
+            helperText={
+              errors.firstName && touched.firstName ? errors.firstName : ""
+            }
           />
           <TextField
             className={classes.field}
             fullWidth
-            name={'middleName'}
+            name={"middleName"}
             value={middleName}
             label={fields.middleName.label}
             placeholder={fields.middleName.placeholder}
             onBlur={handleBlur}
             onChange={handleChange}
             error={errors.middleName && touched.middleName ? true : false}
-            helperText={errors.middleName && touched.middleName ? errors.middleName : ""}
+            helperText={
+              errors.middleName && touched.middleName
+                ? errors.middleName
+                : ""
+            }
           />
           <TextField
             className={classes.field}
             fullWidth
-            name={'lastName'}
+            name={"lastName"}
             value={lastName}
             label={fields.lastName.label}
             placeholder={fields.lastName.placeholder}
             onBlur={handleBlur}
             onChange={handleChange}
             error={errors.lastName && touched.lastName ? true : false}
-            helperText={errors.lastName && touched.lastName ? errors.lastName : ""}
+            helperText={
+              errors.lastName && touched.lastName ? errors.lastName : ""
+            }
           />
         </div>
         <div className={classes.actions}>
@@ -64,7 +72,7 @@ export default {
             onClick={handleNext}
             disabled={!(isValid && dirty)}
           >
-            Next
+            Continue
           </Button>
         </div>
       </Fragment>
