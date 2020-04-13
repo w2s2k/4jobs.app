@@ -18,7 +18,7 @@ export default ({ title, description, header, children}) => {
         >
             <Grid item container justify="center" xs={12} md={4} lg={4} xl={3}>
                 <Paper className={classes.paper} elevation={3}>
-                    {header()}
+                    {header && header()}
                     <Typography
                         className={classes.title}
                         align="left"
