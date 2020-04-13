@@ -59,6 +59,7 @@ const fields = {
 
 export default {
     state: {
+        user:{},
         account: Object.keys(fields)
             .reduce((obj,key) => {
                 obj[key] = '';
@@ -76,10 +77,7 @@ export default {
                 loading: true
             };
         },
-        registerFulfilled: (state, payload) => {
-            console.log({
-                registerFulfilled: payload
-            })
+        registerUser: (state, payload) => {
             return {
                 ...state,
                 account: payload,
@@ -88,12 +86,22 @@ export default {
                 redirect: true
             };
         },
-        registerRejected: (state, payload) => {
+        rejected: (state, payload) => {
             // convert feathers error formatting to match client-side error formatting
             return {
                 ...state,
                 errors: payload,
                 loading: false
+            };
+        },
+        setAuthUser: (state, payload) => {
+            return {
+                ...state,
+                user: payload,
+                account: {},
+                errors: {},
+                loading: false,
+                redirect: true
             };
         },
     },
@@ -103,15 +111,31 @@ export default {
             return await firebase.registerUser(data)
              .then(res => {
                  console.log({res})
-                 dispatch.user.registerFulfilled(res.data);
+                 dispatch.user.registerUser(res.data);
             })
             .catch(err => {
                 console.log({err: err.details})
-               dispatch.user.registerRejected(err.details);
+               dispatch.user.rejected(err.details);
                return {
                    ...err.details
                }
             });
+        },
+        async login(data) {
+            //dispatch.user.pendding();
+            return await firebase.signInWithEmailAndPassword(data)
+             .then(res => {
+                 console.log("signInWithEmailAndPassword",{res})
+            })
+            .catch(err => {
+                console.log("signInWithEmailAndPassword",{err: err});
+                dispatch.user.rejected({
+                    userName: err.message
+                });
+            });
+        },
+        onAuthStateChanged(){
+            firebase.onAuthStateChanged(dispatch.user.setAuthUser)
         }
     }),
 }
