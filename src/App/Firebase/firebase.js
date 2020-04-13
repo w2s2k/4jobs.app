@@ -17,6 +17,7 @@ class Firebase {
      };
 
      app.initializeApp(config);
+     
 
     /* Helper */
 
@@ -37,9 +38,21 @@ class Firebase {
   }
 
   // *** Auth API ***
-  registerUser = (data) => {
-    return this.functions.httpsCallable('registerUser')(data)
-  }
+  registerUser = (data) => 
+    this.functions.httpsCallable('registerUser')(data)
+
+  signInWithEmailAndPassword = ({userName, password}) =>
+    this.auth.signInWithEmailAndPassword(userName, password);
+
+   onAuthStateChanged = (callback) =>
+    this.auth.onAuthStateChanged(user => {
+      console.log({user})
+    if (user) {
+      callback(user);
+    } else {
+      callback(null);
+    }
+  })
   
 }
 
