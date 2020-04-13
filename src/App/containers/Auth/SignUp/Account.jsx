@@ -13,20 +13,20 @@ export default {
   description: "Authentication via mobile phone number or via email address",
   Component: ({ values, errors, touched, fields, handleBlur, handleChange, isValid, initialErrors, dirty, initialTouched, handleNext, classes }) => {
     const { userName } = values;
-    
+    const iNvalid = errors.userName && touched.userName;
     return (
       <Fragment>
         <TextField
           className={classes.field}
           fullWidth
-          name={'userName'}
+          name={"userName"}
           value={userName}
           label={fields.userName.label}
           placeholder={fields.userName.placeholder}
           onBlur={handleBlur}
           onChange={handleChange}
-          error={errors.userName && touched.userName ? true : false}
-          helperText={errors.userName && touched.userName ? errors.userName : ""}
+          error={iNvalid}
+          helperText={iNvalid ? errors.userName : ""}
         />
         <div className={classes.actions}>
           <Button
@@ -37,7 +37,7 @@ export default {
             onClick={handleNext}
             disabled={!(touched.userName && isValid)}
           >
-            Next
+            Continue
           </Button>
 
           <div className={classes.social}>
