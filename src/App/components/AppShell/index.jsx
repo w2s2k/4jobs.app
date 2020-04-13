@@ -10,8 +10,8 @@ import ShellContent from "./ShellContent";
 import NestedRoute from "./NestedRoute";
 import { AppBar } from "../";
 
-function AppShell(props) {
-  const { containers, navtype, theme, logo } = props;
+function AppShell({ containers, navtype, theme, logo, user }) {
+
   return (
     <MuiThemeProvider theme={theme}>
       <Router>
