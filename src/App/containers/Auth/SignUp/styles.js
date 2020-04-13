@@ -37,7 +37,6 @@ export default makeStyles((theme) => ({
           fontSize: '1.3rem'
         },
     },
-    display: 'flex',
     flexWrap: 'wrap',
   },
   actions: {
@@ -93,7 +92,6 @@ export default makeStyles((theme) => ({
          fontWeight: "normal",
     }
   },
-  
   backArrow:{
     fontSize:25,
     color:"black"
@@ -108,15 +106,27 @@ export default makeStyles((theme) => ({
       paddingTop: 5,
     }
   },
-  itemIcon: {
-    minWidth: 25,
-  },
   avatar: {
-    marginTop: theme.spacing(5),
-    marginBottom: theme.spacing(5),
+    marginTop: theme.spacing(2),
     alignItems: "center",
     justifyContent: "center",
     display: "flex",
-    fontSize: theme.spacing(10)
+    '& .MuiAvatar-root':{
+       width: theme.spacing(12),
+        height: theme.spacing(12),
+    },
+    '& .MuiAvatar-colorDefault': {
+      backgroundColor: 'transparent'
+    }
   },
-}));;
+  avatarIcon: {
+    width: theme.spacing(7),
+    height: theme.spacing(7),
+  },
+  avatarWrapper:{
+    '& .MuiAvatar-root': {
+      width: theme.spacing(12),
+      height: theme.spacing(12),
+    },
+  }
+}));
