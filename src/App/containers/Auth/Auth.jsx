@@ -95,7 +95,7 @@ export default function SimplePaper() {
                     variant="contained"
                     color="primary"
                   >
-                    Sing Up
+                    Sign Up
                 </Button>
               </Link>
               <Button
