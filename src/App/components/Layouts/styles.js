@@ -9,10 +9,12 @@ export default makeStyles((theme) => ({
         padding: theme.spacing(4),
         minHeight: theme.spacing(60),
         maxWidth: "555px",
+        minWidth: "400px",
         [theme.breakpoints.down("sm")]: {
             borderRadius: 0,
             padding: theme.spacing(2.5),
             paddingTop: "14px",
+            minWidth: "100%",
         }
     },
     content: {
