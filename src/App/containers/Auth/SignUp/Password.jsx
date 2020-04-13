@@ -42,7 +42,9 @@ export default {
               <Grid item xs={6} sm={6}>
                 <ListItem disableGutters>
                   <ListItemIcon className={classes.itemIcon}>
-                    <CheckCircleIcon color={ validation.lowercase ? "primary" : 'inherit'} />
+                    <CheckCircleIcon
+                      color={validation.lowercase ? "primary" : "inherit"}
+                    />
                   </ListItemIcon>
                   <ListItemText primary="lowercase" />
                 </ListItem>
@@ -50,7 +52,9 @@ export default {
               <Grid item xs={6} sm={6}>
                 <ListItem disableGutters>
                   <ListItemIcon className={classes.itemIcon}>
-                    <CheckCircleIcon color={ validation.uppercase ? "primary" : 'inherit'} />
+                    <CheckCircleIcon
+                      color={validation.uppercase ? "primary" : "inherit"}
+                    />
                   </ListItemIcon>
                   <ListItemText primary="uppercase" />
                 </ListItem>
@@ -58,7 +62,9 @@ export default {
               <Grid item xs={6} sm={6}>
                 <ListItem disableGutters>
                   <ListItemIcon className={classes.itemIcon}>
-                    <CheckCircleIcon color={ validation.numbers ? "primary" : 'inherit'}/>
+                    <CheckCircleIcon
+                      color={validation.numbers ? "primary" : "inherit"}
+                    />
                   </ListItemIcon>
                   <ListItemText primary="numbers (0-9)" />
                 </ListItem>
@@ -66,7 +72,9 @@ export default {
               <Grid item xs={6} sm={6}>
                 <ListItem disableGutters>
                   <ListItemIcon className={classes.itemIcon}>
-                    <CheckCircleIcon color={ validation.min8 ? "primary" : 'inherit'}/>
+                    <CheckCircleIcon
+                      color={validation.min8 ? "primary" : "inherit"}
+                    />
                   </ListItemIcon>
                   <ListItemText primary="8+ characters" />
                 </ListItem>
@@ -83,7 +91,7 @@ export default {
             onClick={handleNext}
             disabled={!(touched.password && isValid)}
           >
-            Create Account
+            Continue
           </Button>
         </div>
       </Fragment>
