@@ -1,10 +1,25 @@
 import app from 'firebase/app';
 import 'firebase/auth';
 import 'firebase/database';
+import 'firebase/functions';
 
 class Firebase {
-  constructor(config) {
-    app.initializeApp(config);
+  constructor() {
+   
+    if (!process.env.REACT_APP_FIREBASE){
+      throw new Error('Missing Firebase Config from enviroment');
+    }
+     const config = {
+       apiKey: "AIzaSyDKW5P_bgfzEJHDCGvAz0EDxbG0oYkHtWM",
+       authDomain: "stage-01-4jobs.firebaseapp.com",
+       databaseURL: "https://stage-01-4jobs.firebaseio.com",
+       projectId: "stage-01-4jobs",
+       storageBucket: "stage-01-4jobs.appspot.com",
+       messagingSenderId: "818125733809",
+       appId: "1:818125733809:web:cdcf643d1da7359893c790"
+     };
+
+     app.initializeApp(config);
 
     /* Helper */
 
@@ -15,6 +30,7 @@ class Firebase {
 
     this.auth = app.auth();
     this.db = app.database();
+    this.functions = app.functions();
 
     /* Social Sign In Method Provider */
 
@@ -24,76 +40,10 @@ class Firebase {
   }
 
   // *** Auth API ***
-
-  doCreateUserWithEmailAndPassword = (email, password) =>
-    this.auth.createUserWithEmailAndPassword(email, password);
-
-  doSignInWithEmailAndPassword = (email, password) =>
-    this.auth.signInWithEmailAndPassword(email, password);
-
-  doSignInWithGoogle = () =>
-    this.auth.signInWithPopup(this.googleProvider);
-
-  doSignInWithFacebook = () =>
-    this.auth.signInWithPopup(this.facebookProvider);
-
-  doSignInWithTwitter = () =>
-    this.auth.signInWithPopup(this.twitterProvider);
-
-  doSignOut = () => this.auth.signOut();
-
-  doPasswordReset = email => this.auth.sendPasswordResetEmail(email);
-
-  doSendEmailVerification = () =>
-    this.auth.currentUser.sendEmailVerification({
-      url: process.env.REACT_APP_CONFIRMATION_EMAIL_REDIRECT,
-    });
-
-  doPasswordUpdate = password =>
-    this.auth.currentUser.updatePassword(password);
-
-  // *** Merge Auth and DB User API *** //
-
-  onAuthUserListener = (next, fallback) =>
-    this.auth.onAuthStateChanged(authUser => {
-      if (authUser) {
-        this.user(authUser.uid)
-          .once('value')
-          .then(snapshot => {
-            const dbUser = snapshot.val();
-
-            // default empty roles
-            if (!dbUser.role) {
-              dbUser.role = 'NAN';
-            }
-
-            // merge auth and db user
-            authUser = {
-              uid: authUser.uid,
-              email: authUser.email,
-              emailVerified: authUser.emailVerified,
-              providerData: authUser.providerData,
-              ...dbUser,
-            };
-
-            next(authUser);
-          });
-      } else {
-        fallback();
-      }
-    });
-
-  // *** User API ***
-
-  user = uid => this.db.ref(`users/${uid}`);
-
-  users = () => this.db.ref('users');
-
-  // *** Message API ***
-
-  message = uid => this.db.ref(`messages/${uid}`);
-
-  messages = () => this.db.ref('messages');
+  registerUser = (data) => {
+    return this.functions.httpsCallable('registerUser')(data)
+  }
+  
 }
 
 export default Firebase;
