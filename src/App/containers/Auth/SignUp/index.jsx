@@ -9,7 +9,7 @@ import Name from "./Name";
 import Password from "./Password";
 import Photo from "./Photo";
 import VerifyAccount from "./VerifyAccount";
-import Success from './Success';
+import Success from '../Success';
 
 import * as yup from 'yup';
 
@@ -44,7 +44,7 @@ const  getSteps =(fields)=>{
 const mapStateToProps = (state) => ({
   account: state.user.account,
   fields: state.user.fields,
-  loadign: state.user.loadign,
+  loading: state.user.loading,
   errors: state.user.errors,
   redirect: state.user.redirect,
   steps: getSteps(state.user.fields)
