@@ -1,5 +1,5 @@
 import React from "react";
-import useStyles from "./styles";
+import useStyles from "../styles";
 
 import IconButton from "@material-ui/core/IconButton";
 import ArrowBack from "@material-ui/icons/ArrowBack";
