@@ -4,23 +4,17 @@ import SearchIcon from "@material-ui/icons/Search";
 import Auth from "./Auth";
 
 import SignUp from "./SignUp";
+import LogIn from "./Login";
 
 export default {
   title: "Auth",
   path: "/",
   exact: true,
-  subPath: [SignUp],
+  subPath: [SignUp, LogIn],
   Icon: HomeIcon,
   Component: () => {
-    return  <Auth />;
+    return <Auth />;
   },
   isNav: false,
-  showAction: false,
-  actions: [
-    {
-      title: "Open Search",
-      Icon: SearchIcon,
-      handler: (history) => history.push("/discover"),
-    },
-  ],
+  showAction: false
 };
