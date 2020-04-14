@@ -97,15 +97,17 @@ export default function SimplePaper() {
                     Sign Up
                 </Button>
               </Link>
-              <Button
-                className={classes.signInpButton}
-                size="large"
-                fullWidth
-                variant="outlined"
-                color="secondary"
-              >
-                Log In
-              </Button>
+              <Link to="/login">
+                <Button
+                  className={classes.signInpButton}
+                  size="large"
+                  fullWidth
+                  variant="outlined"
+                  color="secondary"
+                >
+                  Log In
+                </Button>
+              </Link>
             </div>
           </Paper>
         </Grid>
