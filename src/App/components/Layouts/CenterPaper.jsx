@@ -16,28 +16,9 @@ export default ({ title, description, header, children}) => {
             spacing={0}
             className={classes.root}
         >
-            <Grid item container justify="center" xs={12} md={4} lg={4} xl={3}>
+            <Grid item container xs={12} md={4} lg={4} xl={3}>
                 <Paper className={classes.paper} elevation={3}>
-                    {header && header()}
-                    <Typography
-                        className={classes.title}
-                        align="left"
-                        variant="h3"
-                        gutterBottom
-                    >
-                        {title}
-                    </Typography>
-                    <Typography
-                        className={classes.description}
-                        variant="h6"
-                        align="left"
-                        gutterBottom
-                    >
-                        {description}
-                    </Typography>
-                    <div className={classes.content}>
-                        {children}
-                    </div>
+                    {children}
                 </Paper>
             </Grid>
         </Grid>

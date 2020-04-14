@@ -1,7 +1,11 @@
-import Auth from "./Auth";
+import SignUp from "./SignUp";
+import LogIn from "./LogIn";
 
-export { Auth };
+export {
+    SignUp,
+    LogIn
+};
 
 export default [
-    Auth,
+    SignUp, LogIn
 ]

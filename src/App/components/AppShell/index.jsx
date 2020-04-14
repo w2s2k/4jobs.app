@@ -19,10 +19,10 @@ function AppShell({ containers, navtype, theme, logo, user }) {
           <ShellContent>
             <Switch>
               {containers.map(
-                ({ path, Component, subPath, isNav, actions }, index) => (
+                ({ path, Container, subPath, isNav, actions }, index) => (
                   <NestedRoute
                     path={path}
-                    Component={Component}
+                    Container={Container}
                     subPath={subPath}
                     key={index}
                   >

@@ -3,23 +3,18 @@ import {
 } from "@material-ui/core/styles";
 
 export default makeStyles((theme) => ({
-    root: {},
     paper: {
-        position: "relative",
-        padding: theme.spacing(4),
-        minHeight: theme.spacing(60),
-        maxWidth: "555px",
-        minWidth: "400px",
+        padding: theme.spacing(6),
         [theme.breakpoints.down("sm")]: {
             borderRadius: 0,
-            padding: theme.spacing(2.5),
-            paddingTop: "14px",
-            minWidth: "100%",
+            padding: theme.spacing(3),
         }
+    },
+    header:{
+        paddingTop: theme.spacing(0),
     },
     content: {
         paddingTop: theme.spacing(1),
-        paddingBottom: theme.spacing(5),
         '& .MuiTextField-root': {
             margin: theme.spacing(1),
             marginLeft: 0,
@@ -28,7 +23,6 @@ export default makeStyles((theme) => ({
             fontSize: '1rem'
         },
         [theme.breakpoints.down("sm")]: {
-            paddingBottom: theme.spacing(10),
             '& .MuiTextField-root': {
                 margin: theme.spacing(1.8),
                 marginLeft: 0,
@@ -37,20 +31,57 @@ export default makeStyles((theme) => ({
                 fontSize: '1.3rem'
             },
         },
-        flexWrap: 'wrap',
     },
-    social: {},
+    actions: {
+        paddingTop: theme.spacing(4),
+    },
+    footer: {
+        textAlign:'center',
+        paddingTop: theme.spacing(4),
+        [theme.breakpoints.down("sm")]: {
+            borderRadius: 0,
+        },
+    },
+    title: {
+        [theme.breakpoints.down("sm")]: {
+            marginTop: theme.spacing(1),
+        },
+        fontStyle: "normal",
+        fontWeight: "bold",
+        lineHeight: "47px",
+    },
     description: {
         fontStyle: "normal",
         fontWeight: "normal",
         lineHeight: "140%",
-        fontSize: "18px",
+        fontSize: theme.spacing(2),
         marginBottom: theme.spacing(1),
     },
-    title: {
-        marginTop: "14px",
+    description2: {
         fontStyle: "normal",
-        fontWeight: "bold",
-        lineHeight: "47px",
+        fontWeight: "normal",
+        lineHeight: "150%",
+        fontSize: theme.spacing(2),
+        color: "#919095",
+        marginTop: theme.spacing(2),
+        marginBottom: theme.spacing(2),
+    },
+    footerLink: {
+        fontStyle: "normal",
+        fontWeight: "normal",
+        lineHeight: "150%",
+        fontSize: theme.spacing(2),
+        color: "#919095",
+        marginTop: theme.spacing(2),
+        marginBottom: theme.spacing(2),
+        '& a':{
+            marginLeft: '5px',
+        }
+    },
+    flexButtons: {
+        display:"flex",
+        '& button:nth-of-type(2)': {
+            marginLeft: theme.spacing(3),
+        }
     },
 }));;

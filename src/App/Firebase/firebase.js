@@ -17,6 +17,7 @@ class Firebase {
      };
 
      app.initializeApp(config);
+     app.functions().useFunctionsEmulator('http://localhost:5001')
      
 
     /* Helper */

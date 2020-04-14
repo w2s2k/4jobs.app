@@ -5,26 +5,11 @@ import { AppShell } from "./components";
 import theme from "./theme";
 
 import logo from "./assets/img/logo.svg";
-import { connect } from 'react-redux';
-function App({ user,onAuthStateChanged}) {
+function App({ onAuthStateChanged}) {
   return (
-    <AppShell containers={CONTAINERS} theme={theme} logo={logo} user={user} />
+    <AppShell containers={CONTAINERS} theme={theme} logo={logo}/>
   );
 }
 
 
-const mapStateToProps = state => ({
-  user: state.user.user,
-});
-
-
-const mapDispatchToProps = dispatch => ({
-  onAuthStateChanged: dispatch.user.onAuthStateChanged
-});
-
-const Container = connect(
-  mapStateToProps,
-  mapDispatchToProps
-)(App);
-
-export default Container;
+export default App;
