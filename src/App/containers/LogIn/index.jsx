@@ -18,7 +18,7 @@ import Gmail from '../../assets/img/gmail.svg';
 
 
 const LogIn = () => {
-    const { updateFormData, fields } = useContext(LogInContext);
+    const { fields } = useContext(LogInContext);
     return (
         <CenterPaper>
             <Formik
@@ -140,7 +140,7 @@ const LogIn = () => {
 };
 export default {
     title: "Sign Up",
-    path: "/logIn",
+    path: "/login",
     Container: () => (
         <LogInProvider>
             <LogIn />
