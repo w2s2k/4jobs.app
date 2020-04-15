@@ -52,8 +52,7 @@ export default function DotsMobileStepper({ handleSubmit = () => { return null }
         });
 
     };
-
-    console.log("DotsMobileStepper", { steps })
+    
     const classes = useStyles();
     const StepComponent = React.Children.map(steps[activeStep], child =>
         React.cloneElement(child, { handleSubmit: handleNext, buttonText: nextButtonText, })
