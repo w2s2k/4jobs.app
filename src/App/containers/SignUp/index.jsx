@@ -1,19 +1,18 @@
 import React, { useContext} from 'react';
 
-import SignUpProvider from './Context';
-import { SignUpContext } from './Context';
+import SignUpProvider from './context';
+import { SignUpContext } from './context';
 
 import { CenterPaper } from "../../components/Layouts";
 import {  DotsMobileStepper } from '../../components/Stepper'
 
 const SignUp = () =>{
-  const { steps, updateFormData,form } = useContext(SignUpContext);
-
+  const { steps,isSignedIn, updateFormData } = useContext(SignUpContext);
+  console.log({ steps, isSignedIn, updateFormData });
   const stepsComponents = steps.reduce((list,step)=>{
     list.push(<step.Component fields={step.fields} />);
     return list;
   },[]);
-  console.log({ steps, form })
   return (
     <CenterPaper>
       <DotsMobileStepper
