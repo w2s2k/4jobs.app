@@ -1,6 +1,6 @@
 // @flow
 import React, { createContext, useState } from "react";
-import { FirebaseContext } from "../../firebase";
+import { AppContext } from "../../context";
 
 import steps from './steps';
 
@@ -22,8 +22,8 @@ export const SignUpContext = createContext(defaultSignUpContext);
 export default ({children})=>{
     const [state, setState] = useState(defaultSignUpContext);
     return (
-      <FirebaseContext>
-        {({ isSignedIn}) => {
+      <AppContext.Consumer>
+        {({isSignedIn}) => {
             return (
               <SignUpContext.Provider
                 value={{
@@ -42,7 +42,7 @@ export default ({children})=>{
               </SignUpContext.Provider>
             )
         }}
-      </FirebaseContext>
+      </AppContext.Consumer>
     );
 }
 
