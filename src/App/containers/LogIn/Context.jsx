@@ -6,18 +6,14 @@ import { userModel } from '../../models'
 
 const { userName,password } = userModel;
 
-password.yup = yup
-    .string()
-    .required()
 const defaultLogInContext = {
-    form: {
-    },
-    fields: { 
-        userName,
-        password 
-    },
-    pending: false,
-    redirect: false,
+  form: {},
+  fields: {
+    userName,
+    password: { ...password, yup: yup.string().required() }
+  },
+  pending: false,
+  redirect: false
 };
 
 export const LogInContext = createContext(defaultLogInContext);
