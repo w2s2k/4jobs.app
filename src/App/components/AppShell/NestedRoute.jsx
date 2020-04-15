@@ -13,7 +13,7 @@ import {
 // React Router app is the same as code-splitting
 // any other React app.
 
-export default function NestedRoute({ path, Container, subPath, children }) {
+export default function NestedRoute({ path, Container, subPath }) {
     // The `path` lets us build <Route> paths that are
     // relative to the parent route, while the `url` lets
     // us build relative links.
@@ -21,7 +21,6 @@ export default function NestedRoute({ path, Container, subPath, children }) {
     return (
         <Fragment>
             <Switch>
-                {children}
                 <Route exact path={path}>
                     <Container/>
                 </Route>
