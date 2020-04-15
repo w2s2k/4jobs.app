@@ -1,9 +1,6 @@
 import React, { Fragment } from "react";
-import Typography from "@material-ui/core/Typography";
 import TextField from '@material-ui/core/TextField';
 import Button from '@material-ui/core/Button';
-import Facebook from '../../assets/img/facebook.svg';
-import Gmail from '../../assets/img/gmail.svg';
 import { PaperContent } from "../../components/Layouts";
 import { Formik } from "formik";
 import * as yup from 'yup';
