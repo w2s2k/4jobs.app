@@ -3,28 +3,20 @@ import { MuiThemeProvider } from "@material-ui/core/styles";
 import {
   BrowserRouter,
   Switch,
-  Redirect
+  Redirect,
+  Route
 } from "react-router-dom";
 
-import NestedRoute from "./NestedRoute";
-
-function AppShell({ containers,  theme, rootRoute="/" }) {
+function AppShell({ containers, theme, rootRoute = "/"}) {
   return (
     <MuiThemeProvider theme={theme}>
       <BrowserRouter>
         <Switch>
-          {containers.map(
-            ({ path, Container, subPath, isNav, actions }, index) => (
-              <NestedRoute
-                path={path}
-                isNav={isNav}
-                actions={actions}
-                Container={Container}
-                subPath={subPath}
-                key={index}
-              />
-            )
-          )}
+          {containers.map(({ path, Container }, index) => (
+            <Route key={index} exact path={path}>
+              <Container/>
+            </Route>
+          ))}
           <Redirect from="/" to={rootRoute} />
         </Switch>
       </BrowserRouter>
