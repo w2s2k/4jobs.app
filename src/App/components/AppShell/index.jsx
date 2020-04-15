@@ -1,52 +1,33 @@
-import React, {Fragment} from "react";
+import React from "react";
 import { MuiThemeProvider } from "@material-ui/core/styles";
 import {
-  BrowserRouter as Router,
+  BrowserRouter,
   Switch,
-  Route,
+  Redirect
 } from "react-router-dom";
 
-import ShellContent from "./ShellContent";
 import NestedRoute from "./NestedRoute";
-import { AppBar } from "../";
 
-function AppShell({ containers, navtype, theme, logo, user }) {
-
+function AppShell({ containers,  theme, rootRoute="/" }) {
   return (
     <MuiThemeProvider theme={theme}>
-      <Router>
-        <Fragment>
-          <ShellContent>
-            <Switch>
-              {containers.map(
-                ({ path, Container, subPath, isNav, actions }, index) => (
-                  <NestedRoute
-                    path={path}
-                    Container={Container}
-                    subPath={subPath}
-                    key={index}
-                  >
-                    {isNav && actions && (
-                      <Route
-                        render={({ history }) => (
-                          <AppBar
-                            history={history}
-                            value={0}
-                            path={path}
-                            type={navtype}
-                            logo={logo}
-                            actions={actions}
-                          />
-                        )}
-                      />
-                    )}
-                  </NestedRoute>
-                )
-              )}
-            </Switch>
-          </ShellContent>
-        </Fragment>
-      </Router>
+      <BrowserRouter>
+        <Switch>
+          {containers.map(
+            ({ path, Container, subPath, isNav, actions }, index) => (
+              <NestedRoute
+                path={path}
+                isNav={isNav}
+                actions={actions}
+                Container={Container}
+                subPath={subPath}
+                key={index}
+              />
+            )
+          )}
+          <Redirect from="/" to={rootRoute} />
+        </Switch>
+      </BrowserRouter>
     </MuiThemeProvider>
   );
 }
