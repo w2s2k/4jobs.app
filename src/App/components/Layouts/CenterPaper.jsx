@@ -2,10 +2,9 @@ import React from "react";
 import useStyles from "./styles";
 
 import Paper from "@material-ui/core/Paper";
-import Typography from "@material-ui/core/Typography";
 import Grid from "@material-ui/core/Grid";
 
-export default ({ title, description, header, children}) => {
+export default ({children}) => {
     const classes = useStyles();
     return (
         <Grid
