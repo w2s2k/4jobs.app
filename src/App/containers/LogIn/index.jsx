@@ -139,7 +139,7 @@ const LogIn = () => {
     );
 };
 export default {
-    title: "Sign Up",
+    title: "Log In",
     path: "/login",
     Container: () => (
         <LogInProvider>
